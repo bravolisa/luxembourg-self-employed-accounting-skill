@@ -101,7 +101,7 @@ the treaty's actual-LU-tax credit limb specifies corporate-tax-subject article-7
 
 The French Form 2047 notice used here expressly concerns **2025 income filed in 2026**. The foreign return remains necessary where its rules require it; Luxembourg Form 100 does not replace it. Do not copy wage boxes to business profit. [C · S141]
 
-For **Luxembourg residents**, ordinary treaty-exempt foreign income enters article 134's fictitious rate base, subject to treaty exceptions. Foreign income tax paid is not automatically a Luxembourg tax credit. Keep source country, treaty category, taxable/exempt income, tax type, assessment year and payment separately; correct wrongly withheld tax through the appropriate route rather than creating an unsupported credit. [C · S82] [I for workflow]
+For **Luxembourg residents**, ordinary treaty-exempt foreign income enters article 134's fictitious rate base, subject to treaty exceptions. Foreign income tax paid is not automatically a Luxembourg tax credit. Keep source country, treaty category, taxable/exempt income, tax type, assessment year and payment separately; correct wrongly withheld tax through the appropriate route rather than creating an unsupported credit. [C · S82] [I for workflow] Income from Russia, where Russia has suspended most of its side of the convention: income-from-russia.md.
 
 ## Worked examples — invented amounts and dates
 

@@ -237,6 +237,27 @@ Answer an open point by saying it is not settled, giving the working answer with
 - Who can settle: ACD.
 - Status: open
 
+## PIT-O-43 · Russia: does Luxembourg still apply the whole 1993 convention?
+- Question: Russia suspended articles 5–22, 24, 28 and 29 of the convention in 2023. Does the ACD still apply the whole convention, article 23 included, when it assesses a resident with income from Russia?
+- Why it matters: It decides whether a resident's Russian rent, pension or pay for work done in Russia stays exempt (it only raises the rate) or is taxed in Luxembourg.
+- Working answer: Yes – prepare the return as before the suspension. Luxembourg has published no suspension or denunciation; the ACD's list of conventions (updated 23/07/2026) shows the convention as applicable, with no remark; article 31 keeps it in force until a state denounces it. No statement of the ACD or the Minister was found either way, and how tax offices treat single cases is not known. [I · S207, S209, S210, S214] Rule: income-from-russia.md.
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-44 · Russian tax beyond the convention when Russia refuses a refund
+- Question: Russia taxes income that the convention leaves to Luxembourg alone, or charges more than the convention's 15%, and does not refund it. May the resident deduct that Russian tax from the income (art. 13 LIR)?
+- Why it matters: Without a deduction the excess is a full second tax – on royalties, gains on shares, interest on listed bonds, and dividends above 15%.
+- Working answer: Do not count on the deduction. Art. 13(1) LIR lets a resident deduct foreign personal taxes on income taxable in Luxembourg, but the ACD's circular L.I.R. n° 115/8 limits credit and deduction to the tax the convention allows where no refund was asked for in the other state, and is silent on a refund that was asked for and refused. For pay for days worked in Luxembourg there is no deduction in any case (art. 13(1) with art. 156 n° 4 a)). [C · S2, S82 art. 13; S105 for the texts; I for the refused refund] Rule: income-from-russia.md.
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-45 · Interest from Russia: exempt with progression, or taxed?
+- Question: Since 2022 Russia may tax interest up to 15% (article 11(2)), but article 23(1)(b) gives the credit only for articles 10 and 21. Is such interest exempt in Luxembourg with progression (article 23(1)(a)), or taxed?
+- Why it matters: Interest on a deposit with a Russian bank is either left out of the Luxembourg tax base or taxed at the household's rate.
+- Working answer: By the letter it is exempt with progression: the avenant of 6 November 2020 changed articles 10 and 11 and left article 23 as it was. No ACD text confirms this, and the ACD may read the gap as an oversight. Declare the interest in any case and say in a note which treatment is claimed. [I · S207, S208] Rule: income-from-russia.md.
+- Who can settle: ACD.
+- Status: open
+
 ## Settled
 
 | Was | Settled | Where the rule lives now |
