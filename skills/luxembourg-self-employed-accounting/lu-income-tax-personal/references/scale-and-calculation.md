@@ -50,6 +50,8 @@ _Figures in this file: 2025–2026. The year files in `figures/` win if they dif
 - **Marginal rate in class 2**: the band that half of the adjusted taxable income falls in, times 1.07 – e.g. half in the 34% band → 34% × 1.07 = 36.38% on the next euro deducted. A large deduction that crosses down into a lower band saves less on the part below; the €50 rounding moves small amounts by a few euros. `scripts/tax_estimate.py` computes the tax and the saving of each deduction. [I · S2, S40]
 - Marginal rate (the rate on the next euro) and average rate (total tax ÷ income) are different; a self-employed person's "tax rate" in conversation is usually the marginal one. [I]
 - **Foreign income exempt under a treaty with a progression clause** is added to a notional base to find the global rate that then applies to the Luxembourg taxable income. [C · S2]
+- **Non-residents assimilated to residents** (art. 157ter): the same idea with two bases – how the office calculates, with an example: cross-border-income.md.
+- **Earlier years**: the 2024 scale is in figures/history-2023-2024.md.
 
 ## Worked example (invented figures)
 

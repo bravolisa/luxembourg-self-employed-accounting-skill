@@ -10,6 +10,7 @@ Scale sums used (class 1, scale-and-calculation.md): tax up to €35,730 = €3,
 """
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from decimal import Decimal
@@ -142,6 +143,87 @@ for cls, income, wanted in ((1, 13350, 0), (1, 13400, 13), (2, 26600, 0), (2, 26
 r = te.estimate(year=2025, taxable=13350, tax_class=1, profits={"taxpayer": 0})
 check("zero tariff has zero Fund surcharge", r["surcharge"], 0)
 check("small-tax rule does not erase refundable CII", r["balance"], -300)
+
+# 8. Non-resident couple assimilated to residents, taxed jointly (art. 157ter) – the worked example of
+#    cross-border-income.md, 2025. Rate base: taxable €77,609.36 − €4,500 = €73,109.36 → €73,100; half €36,550
+#    → €3,168.00 + 24% × €820 = €3,364.80; × 2 = €6,729.60 → €6,729. Rate 6,729 ÷ 73,100 = 9.2052…% → cut to
+#    9.20% (rounded it would be 9.21%). Luxembourg base: €52,920 → €52,900; × 9.20% = €4,866.80 → €4,866;
+#    + 7% = €5,206.62 → €5,206. Withheld €5,000 → €206 to pay; withheld €6,000 → refund €794.
+r = te.assimilated_estimate(2025, "77609.36", 52920, both_professional=True, extra_professional_amount=4500, withheld=5000)
+check("assimilated: base that sets the rate", r["rate_base"], 73100)
+check("assimilated: class-2 scale tax on the rate base", r["rate_scale_tax"], 6729)
+check("assimilated: global rate cut to two decimals", r["global_rate"], "9.20")
+check("assimilated: Luxembourg base", r["lu_base"], 52900)
+check("assimilated: tax at the global rate, cut to the euro", r["scale_tax"], 4866)
+check("assimilated: income tax with the surcharge", r["tax"], 5206)
+check("assimilated: balance to pay", r["balance"], 206)
+r = te.assimilated_estimate(2025, "77609.36", 52920, both_professional=True, extra_professional_amount=4500, withheld=6000)
+check("assimilated: refund", r["balance"], -794)
+check("assimilated: same law and scale in 2026",
+      te.assimilated_estimate(2026, "77609.36", 52920, both_professional=True, extra_professional_amount=4500)["tax"], 5206)
+
+# 8b. Cutting and rounding give different rates: rate base taxable €77,900 − €4,500 = €73,400; half €36,700 →
+#     €3,168.00 + 24% × €970 = €3,400.80; × 2 = €6,801.60 → €6,801; 6,801 ÷ 73,400 = 9.2657…% → 9.26% (rounded:
+#     9.27%). €52,900 × 9.26% = €4,898.54 → €4,898; + 7% = €5,240.86 → €5,240.
+r = te.assimilated_estimate(2025, 77900, 52920, both_professional=True, extra_professional_amount=4500)
+check("assimilated, second case: global rate", r["global_rate"], "9.26")
+check("assimilated, second case: income tax", r["tax"], 5240)
+
+# 8c. No extra-professional abatement (one spouse without professional income): rate base €60,000; half €30,000 →
+#     €1,102.50 (five bands of €2,205 at 8–12%) + €2,295 × (14% + 16%) = €688.50 + 18% × €1,155 = €207.90 →
+#     €1,998.90; × 2 = €3,997.80 → €3,997; 3,997 ÷ 60,000 = 6.6616…% → 6.66%. Luxembourg base €45,000 × 6.66%
+#     = €2,997.00; + 7% = €3,206.79 → €3,206.
+r = te.assimilated_estimate(2025, 60000, 45000)
+check("assimilated without abatement: global rate", r["global_rate"], "6.66")
+check("assimilated without abatement: income tax", r["tax"], 3206)
+
+# 8d. The rate arithmetic against the figures printed in ACD circular L.I.R. n° 157ter/1 of 21 March 2019, examples
+#     2 and 3. They use the 2018 scale, so only the two rate functions are tested: class tax and rate base →
+#     rate; Luxembourg base → tax, and tax with the 7% surcharge. In the second and fourth line a rounded rate
+#     would be 13.89% and 5.25%.
+for tariff, base, lu_base, rate, tax, due in ((7207, 68050, 41750, "10.59", 4421, 4730), (5674, 40850, 40850, "13.88", 5669, 6065),
+                                              (1383, 37150, 32850, "3.72", 1222, 1307), (1170, 22300, 19700, "5.24", 1032, 1104),
+                                              (689, 18550, 16400, "3.71", 608, 650), (303, 14850, 13150, "2.04", 268, 286)):
+    got_rate = te.global_rate(tariff, base)
+    got_tax, _, got_due = te.rate_tax(lu_base, got_rate, 7)
+    check(f"circular 157ter/1: rate {tariff} ÷ {base}", got_rate, rate)
+    check(f"circular 157ter/1: tax on {lu_base}", got_tax, tax)
+    check(f"circular 157ter/1: with the surcharge on {lu_base}", got_due, due)
+
+# 8e. Rate base below twice the tax-free amount (€26,460): no tariff tax, rate 0%, tax 0; €900 withheld comes back.
+r = te.assimilated_estimate(2025, 26000, 20000, withheld=900)
+check("assimilated: rate base under the tax-free amount", r["tax"], 0)
+check("assimilated: all withholding refunded", r["balance"], -900)
+
+# 8f. What the assimilation mode refuses. Small tax: rate base €26,650 → class-2 tax €15 (case above) → 15 ÷ 26,650
+#     = 0.0562…% → 0.05%; €20,000 × 0.05% = €10, below the €12 limit – not established, so it stops.
+for name, kwargs in (("assimilation: a year not verified", {"year": 2024, "world_taxable": 60000, "lu_taxable": 45000}),
+                     ("assimilation: abatement without both spouses' professional income",
+                      {"year": 2025, "world_taxable": 60000, "lu_taxable": 45000, "extra_professional_amount": 4500}),
+                     ("assimilation: unreviewed abatement", {"year": 2025, "world_taxable": 60000, "lu_taxable": 45000, "both_professional": True}),
+                     ("assimilation: base above the higher-surcharge threshold", {"year": 2025, "world_taxable": 400000, "lu_taxable": 45000}),
+                     ("assimilation: negative base", {"year": 2025, "world_taxable": 60000, "lu_taxable": -100}),
+                     ("assimilation: tax below the small-tax limit", {"year": 2025, "world_taxable": 26650, "lu_taxable": 20000})):
+    try:
+        te.assimilated_estimate(**kwargs)
+        results.append((False, f"stops: {name} – it did not stop"))
+    except SystemExit:
+        results.append((True, f"stops: {name}"))
+
+# 8g. The command line: the mode prints its result as JSON, and refuses to be mixed with the resident inputs.
+script = str(HERE.parent / "tax_estimate.py")
+run = subprocess.run([sys.executable, script, "--year", "2025", "--world-taxable", "77609.36", "--lu-taxable", "52920",
+                      "--both-professional", "--extra-professional-amount", "4500", "--json"], capture_output=True, text=True)
+out = json.loads(run.stdout)["estimate"] if run.returncode == 0 else {}
+check("assimilated, command line: income tax", out.get("tax", -1), 5206)
+check("assimilated, command line: global rate", out.get("global_rate", -1), "9.20")
+for name, extra in (("with --taxable", ["--taxable", "50000"]), ("with --class 1", ["--class", "1"]),
+                    ("with --what-if", ["--what-if", "special=1000"]), ("with --profit", ["--profit", "20000"])):
+    run = subprocess.run([sys.executable, script, "--year", "2025", "--world-taxable", "60000", "--lu-taxable", "45000"] + extra,
+                         capture_output=True, text=True)
+    results.append((run.returncode != 0, f"stops: assimilation {name}"))
+run = subprocess.run([sys.executable, script, "--year", "2025", "--world-taxable", "60000"], capture_output=True, text=True)
+results.append((run.returncode != 0, "stops: assimilation with one base only"))
 
 # 7. What the script refuses.
 for name, kwargs in (("class 1a", {"year": 2026, "taxable": 50000, "tax_class": 3}),

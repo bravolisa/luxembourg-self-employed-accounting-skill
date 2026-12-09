@@ -14,6 +14,10 @@ box 605/606 (liberal). The refund and Mutualité lines are shown even at 0.00. N
 how refunds are timed, the CCSS certificate's Mutualité total, then the breakdown's own "notes"
 (French sentences, e.g. the VAT turnover reconciliation). What the annex is for: attachments.md.
 
+When the breakdown has a "received" list, further pages list every payment from customers by the
+date it came in (invoice number and date, customer, country, amount, VAT); its total must equal the
+customers line. On this method the date of receipt decides the year, not the invoice date.
+
 Needs: scripts/requirements.txt (the tools environment: references/forms/2025/form100-tools.md « Setup »)
 """
 import argparse
@@ -152,6 +156,63 @@ def page(c, h, b):
     return rb["total"]
 
 
+def list_pages(c, h, b):
+    """Pages listing the customers' payments by date received. Returns the number of pages written."""
+    rows = hh.receipts_list(h, b)
+    if not rows:
+        return 0
+    title, _, header, _, _ = texts(h, b)
+    W, H = A4
+    x0, x1 = 15 * mm, W - 15 * mm
+    cols = [(x0, "Encaissé le"), (x0 + 24 * mm, "Facture n°"), (x0 + 54 * mm, "du"), (x0 + 77 * mm, "Client"), (x0 + 121 * mm, "Pays")]
+    right = [(x1 - 22 * mm, "Montant encaissé"), (x1, "dont T.V.A.")]
+    dmy = lambda d: d.strftime("%d/%m/%Y") if d else ""
+    per_page, pages = 40, 0
+    for start in range(0, len(rows), per_page):
+        chunk = rows[start:start + per_page]
+        y = H - 22 * mm
+        c.setFont("Helvetica-Bold", 13)
+        c.drawString(x0, y, f"{title} – liste des recettes encaissées")
+        y -= 6 * mm
+        c.setFont("Helvetica", 9.5)
+        c.drawString(x0, y, f"{header[0][1]} – n° de dossier {header[2][1]} – paiements des clients par date d'encaissement, T.V.A. comprise")
+        y -= 9 * mm
+        c.setFillColor(colors.HexColor("#E8EEF5"))
+        c.rect(x0, y - 2 * mm, x1 - x0, 6.5 * mm, stroke=0, fill=1)
+        c.setFillColor(colors.black)
+        c.setFont("Helvetica-Bold", 8.5)
+        for x, label in cols:
+            c.drawString(x + 1 * mm, y, label)
+        for x, label in right:
+            c.drawRightString(x - 1 * mm, y, label)
+        y -= 6.5 * mm
+        c.setFont("Helvetica", 8.5)
+        for r in chunk:
+            cells = (dmy(r["date"]), r["invoice"][:18], dmy(r["invoice_date"]), r["customer"], r["country"])
+            for (x, _), text, width in zip(cols, cells, (23, 29, 22, 42, 9)):
+                while text and c.stringWidth(text, "Helvetica", 8.5) > width * mm:
+                    text = text[:-2] + "…" if not text.endswith("…") else text[:-2] + "…"
+                c.drawString(x + 1 * mm, y, text)
+            c.drawRightString(right[0][0] - 1 * mm, y, eur(r["amount"]))
+            if r["vat"] is not None:
+                c.drawRightString(right[1][0] - 1 * mm, y, eur(r["vat"]))
+            y -= 5.6 * mm
+        if start + per_page >= len(rows):
+            c.setLineWidth(1)
+            c.line(x0, y + 3.6 * mm, x1, y + 3.6 * mm)
+            c.setFont("Helvetica-Bold", 9.5)
+            c.drawString(x0 + 1 * mm, y - 1 * mm, f"Total encaissé des clients ({len(rows)} paiements)")
+            c.drawRightString(right[0][0] - 1 * mm, y - 1 * mm, eur(sum((r["amount"] for r in rows), Decimal(0))))
+            if all(r["vat"] is not None for r in rows):
+                c.drawRightString(right[1][0] - 1 * mm, y - 1 * mm, eur(sum((r["vat"] for r in rows), Decimal(0))))
+            y -= 9 * mm
+            c.setFont("Helvetica", 8.5)
+            c.drawString(x0, y, "Une facture figure à la date de son encaissement ; les acomptes et paiements partiels figurent chacun à leur date.")
+        c.showPage()
+        pages += 1
+    return pages
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--household", required=True)
@@ -163,11 +224,15 @@ def main():
         sys.exit("no business on the receipts-and-expenses method with a receipts_breakdown – nothing to write")
     c = canvas.Canvas(a.out, pagesize=A4)
     c.setTitle(f"Détail des recettes de l'année {h['tax_year']}")
+    count = 0
     for b in todo:
         total = page(c, h, b)
-        print(f"{b['kind']} business of the {b['owner']}: total {eur(total)} = receipts {eur(Decimal(str(b['receipts'])))}")
+        listed = list_pages(c, h, b)
+        count += 1 + listed
+        print(f"{b['kind']} business of the {b['owner']}: total {eur(total)} = receipts {eur(Decimal(str(b['receipts'])))}"
+              + (f"; list of payments received: {listed} page{'s' if listed > 1 else ''}" if listed else ""))
     c.save()
-    print(f"written {a.out} ({len(todo)} page{'s' if len(todo) > 1 else ''})")
+    print(f"written {a.out} ({count} page{'s' if count > 1 else ''})")
 
 
 if __name__ == "__main__":

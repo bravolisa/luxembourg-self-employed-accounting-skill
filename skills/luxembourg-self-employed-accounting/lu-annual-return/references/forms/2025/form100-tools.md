@@ -9,7 +9,7 @@ The scripts in `scripts/` turn one household file into a filing:
 - **`read_myguichet_summary.py`** reads back the PDF MyGuichet makes of the upload;
 - `form100_household.py` is their shared part: the checks, the ceilings and the PDF box map.
 
-They were built on a real 2025 return in October 2026 (myguichet-xml.md) and reproduced that return's PDF and its MyGuichet upload exactly. [P]
+They were built on a real 2025 return in October 2026 (myguichet-xml.md) and reproduced that return's PDF and its MyGuichet upload exactly. A second real return in December 2026 showed what they got wrong or left out; those points are corrected and listed in myguichet-xml.md « A second real return ». [P]
 
 They are a BravoLisa workflow, not an ACD tool: the person or their adviser checks and signs the result. [B]
 
@@ -78,13 +78,14 @@ Invented example: `scripts/examples/form100-2025-myguichet.example.json`; three 
 | `taxpayer`, `spouse` | `last_name`, `first_name`, `national_id`, `phone`, `email`, `status` on 1 January (`MA` married, `PA` partners, `CE` single; all codes and the changes during the year: family-events.md), `status_since` |
 | `businesses[]` | `owner`, `kind` (`commercial` / `liberal`), `activity`: liberal codes (`TRAD`, `ARCH`, `INGE`, `EXPE`, `AUTR`…) or commercial (`AGAS`, `AUTR`); `activity_other`, `trade_name` (commercial), `start`, `end`, `main`, `method` `REDE` with `receipts` and `expenses` (VAT included, depreciation in the expenses) or `BILA` with `profit`; `file_number`; `investment_credit` (commercial) |
 | `salaries[]` | one per salary certificate: `owner`, `occupation` (`SALA`), `employer`, `start`, `end`, `workplaces` (official **commune** names in capitals, e.g. `SCHENGEN` for Remerschen), `pay` (`S` salary, `IMAL` sick pay advanced by the employer – the certificate's « maladie patron »), `contributions`, **`travel`**, `taxable_base`, `withheld`, `cis`, `co2` |
-| `insurance[]` | `insurer`, `risk` (code), `paid_by`, `amount` |
+| `insurance[]` | `insurer`, `risk` (code), `paid_by`, `amount`. A life insurance (`AV`, a contract with benefits in case of life) also needs `contract_start` and `contract_end` (the last day of cover): MyGuichet asks for both, and every script stops without them or when the contract runs for less than ten years – such premiums are not deductible (lu-income-tax-personal special-expenses.md). A cover of the death risk alone is `AD` and has no minimum duration; its dates are optional |
 | `home_savings[]` | `holder`, `bank` (code), `contract_date`, `amount` (payments + credited interest) |
 | `pension_plans[]` | `holder`, `insurer`, `start`, `end`, `amount`, `pepp` |
 | `ccss_self_employed[]` | `owner`, `deductible`, `non_deductible` (dependency), `mutualite` reimbursements |
 | `dac6` | `false` unless a reportable arrangement was used |
 | `advances_paid` | Income-tax advances paid in the year – no box on the form; read only by lu-income-tax-personal `tax_estimate.py --household` for the balance |
-| `receipts_breakdown` (in a business) | `customers`, `vat_refunds` (`vat_year`, `amount`), `mutualite`, `other` (`label`, `amount`), `notes` (French sentences printed under the table, e.g. the VAT-turnover reconciliation); must add up to `receipts` – the « Détail des recettes » (attachments.md) |
+| `securities_sales` | Sales of securities within six months (speculation gains): `rows`, `prior_allowance_130_4`, `evidence` – [form100-securities.md](form100-securities.md) |
+| `receipts_breakdown` (in a business) | `customers`, `vat_refunds` (`vat_year`, `amount`), `mutualite`, `other` (`label`, `amount`), `received` (optional list of the customers' payments by the date they came in: `date`, `customer`, `amount`, and if known `invoice`, `invoice_date`, `country`, `vat`; it must add up to `customers`), `notes` (French sentences printed under the table, e.g. the VAT-turnover reconciliation); must add up to `receipts` – the « Détail des recettes » (attachments.md) |
 | PDF only | `birth_place`, `profession` (per person); `tax_office_address` (lines separated by `\r`); `joint_taxation_option` (married 316/317, reviewed partner 312; see partnership guide); `workplace_label` (a salary's place of work as printed, e.g. the locality); `label` (an insurance line's caption); `bank_name`, `subscriber_id` (home savings); `signature_place` |
 
 ## The values file (box by box, PDF only)
@@ -116,11 +117,13 @@ Rules when filling box by box [C · lu-income-tax-personal S1]:
 
 ## Not covered yet (the script stops)
 
-Rental income, pensions, capital income, incoming donation carryforwards and extraordinary charges other than the supported childcare subset. Ordinary consumer interest, current cash gifts, own-life housing PU and bounded single-parent relief use [form100-deductions.md](form100-deductions.md). Supported 2025 children/own-home/childcare cases and explicit subcase stops are in [form100-family.md](form100-family.md). Those new sections require the later live read-back in RET-O-01; offline validity is not observed portal acceptance. [B]
+**A key the tools do not know stops every script**, with a message that names it. Until December 2026 such a key was ignored without a word: an income typed under a name of your own was left out, and the indicative check still « matched ». A key that starts with `_` is a note and is skipped. [B]
 
-**A change during the year** – marriage, partnership, separation, divorce, a spouse's death, a spouse at another address, an earlier address, who signs: the household keys `status_changes`, `separation`, `spouse_address`, `earlier_addresses`, `signature` and `status_review`. Inputs, what is written and where the tools stop: [family-events.md](family-events.md). [B]
+Rental income, pensions, capital income, miscellaneous income other than sales of securities ([form100-securities.md](form100-securities.md)), incoming donation carryforwards and extraordinary charges other than the supported childcare subset. Ordinary consumer interest, current cash gifts, own-life housing PU and bounded single-parent relief use [form100-deductions.md](form100-deductions.md). Supported 2025 children/own-home/childcare cases and explicit subcase stops are in [form100-family.md](form100-family.md). Those new sections require the later live read-back in RET-O-01; offline validity is not observed portal acceptance. [B]
 
-The household keys `resident_full_year`, `children`, `own_home` and `childcare` are defined in [form100-family.md](form100-family.md). The PDF writer produces a separate monthly childcare annex when needed. [B]
+**A change during the year** – marriage, partnership, separation, divorce, a spouse's death, a spouse at another address, an earlier address, who signs: inside `taxpayer` or `spouse` the keys `status_changes`, `separation` and `earlier_addresses`; at the top of the file `spouse_address`, `signature` and `status_review`. Inputs, what is written and where the tools stop: [family-events.md](family-events.md). [B]
+
+The household keys `resident_full_year`, `children` (with the child's `relation`), `own_home` (a loan's `start` is optional) and `childcare` are defined in [form100-family.md](form100-family.md). The PDF writer produces a separate monthly childcare annex when needed. [B]
 
 ## Salary safeguards added after document review
 

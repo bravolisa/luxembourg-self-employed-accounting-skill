@@ -20,6 +20,7 @@ Follow lu-tax-core for triage, labels and answer shape. **[C]** Confirmed, **[I]
 | Exemption (dispense), reduced pension base (how to ask, stopping it, voluntary top-up, what the base changes in the pension), occasional activity, side activity | [exemptions-and-side-activity.md](references/exemptions-and-side-activity.md) |
 | Reading the CCSS certificate; contributions in the income tax return; Mutualité reimbursements | [certificate-and-tax.md](references/certificate-and-tax.md) |
 | Affiliation deadline, what counts as the start of the activity, MDE | [affiliation-and-mde.md](references/affiliation-and-mde.md) |
+| Having a child as a self-employed person: maternity pay, the father's or second parent's ten days, parental leave, the birth and family allowances, leave for a sick child – from whom, by when, how much | [having-a-child.md](references/having-a-child.md) |
 | Cross-border employees/independents, mixed activities, A1, telework, foreign contributions and family healthcare | [cross-border-work.md](references/cross-border-work.md) |
 | What is not settled: open points with a working answer and who can settle them | [open-questions.md](references/open-questions.md) |
 
@@ -33,6 +34,7 @@ Follow lu-tax-core for triage, labels and answer shape. **[C]** Confirmed, **[I]
 - The dependency allowance (¼ of the minimum wage) is for employees and some other groups, not for the self-employed or managers insured as self-employed (art. 377(4)). [C · S28]
 - In the income tax return, compulsory contributions are special expenses deductible without limit (art. 110 n° 2 LIR); dependency insurance is excluded from that deduction. [C · S16, S17]
 - Mutualité reimbursements are taxable and must be included in profit. [C · S23; S4, MyGuichet wording]
+- Around a birth nothing comes by itself, and two requests are due earlier than people think: a self-employed parent's first parental leave is asked for two months **before** the maternity leave starts, and the allowance for the father's ten days is lost if the request is not in within five months of the birth. [C · S28 art. 308(2); S55 art. L. 233-16(6)]
 - For the municipal business tax (commercial and craft only), all compulsory contributions, dependency included, reduce the profit (Form 110 line 95). [C · S18; lu-income-tax-business S20, lu-income-tax-business S35]
 
 ## Related skills

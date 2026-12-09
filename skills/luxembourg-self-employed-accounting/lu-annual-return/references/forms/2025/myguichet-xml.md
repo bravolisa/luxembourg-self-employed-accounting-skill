@@ -51,14 +51,30 @@ From the ACD's page on electronic filing (lu-income-tax-personal S69) and the 20
   | S3260 | net salaries |
   | D4120 | total special expenses |
   | **R1530** | **taxable income** |
+  | N1940 / R3200 (exempt column) | exempt income – empty unless a convention really exempts something (next section) |
 
   The summary also shows MyGuichet's indicative ceilings next to each special expense.
 - `scripts/read_myguichet_summary.py --pdf <file> --expect <your taxable income>` reads either kind and compares R1530 with your figure.
 
+## A second real return (December 2026): what the portal refused, asked and changed
+
+A married couple taxed jointly – a salary and a liberal profession each, children, an own home, childcare, a gain on securities – uploaded on 8 December 2026. One household on one day: what MyGuichet did, not a rule. [P · lu-income-tax-personal S221]
+
+- **The portal can be stricter than the schema it publishes.** A file valid against the published 2025 schema was refused with « incorrect structure » because of the children's code `DP`; the portal's own message listed a shorter code list than the published file, which was unchanged that day (form100-family.md « What a real upload showed »). No offline check finds this, and the `--minimal` test upload leaves out the children and every figure. So: minimal file first, then the **full file as early as possible** – a refusal is cheap in November and expensive on 30 December.
+- **Questions the assistant asked although the schema makes them optional** – give them in the household file, or be ready to answer them on screen:
+  - each child's situation (`G0985`): `relation` (form100-family.md);
+  - the spouse's phone and e-mail (`G0360`, `G0380`): `spouse.phone`, `spouse.email` – ask for them at intake;
+  - for each securities row, the two art. 22bis questions (`N0600`, `N0610`), and once per person the art. 130(4) questions (`N4005`/`N4036`, `N4065`/`N4095`): [form100-securities.md](form100-securities.md);
+  - for a life insurance (risk `AV`), the contract's start and end dates (`D0680`, `D0700`), with a warning when the contract runs for less than ten years: `contract_start`, `contract_end` on the insurance line (form100-tools.md).
+- **A gain landed in the exempt column because of a country code.** A securities row with « pays de réalisation » `US` was shown under exempt income (N1940; the exempt column of R3200), and the taxable income (R1530) left it out. The schema does not say what the field means. Our reading after that upload: it is the country that taxes the gain, not the broker's or the company's – `LU` for a resident whose gain Luxembourg taxes; say in the annex what you entered and why (RET-O-07). Read the summary column by column, and compare R1530 with your own figure (`read_myguichet_summary.py --expect`) – the difference showed there. [P for what happened; I for the reading; the rule: lu-income-tax-personal speculation-gains.md]
+- **Benefits on their own certificate** (a parental-leave allowance, a sickness benefit paid directly): imported as pay of kind « Other (specify) » with a description. Which workplace commune belongs there is still open: RET-O-03.
+- **MyGuichet's own choice**: for a secondary liberal profession it compared the actual costs with the lump-sum option (I0940 / I0980) and kept the actual costs.
+- **Imported as written**: identity, children, salaries, both liberal professions with their activity codes, own-home interest with its ceiling, a car loan's interest (« Vehicle »), the CCSS contributions with the Mutualité lines, childcare as full-year rows, the DAC6 answers and the signatures.
+
 ## New family sections: offline checked, live read-back pending
 
 The 2025 generator now emits registered child persons/Enfant records, one taxpayer-side own-home property containing both spouses' amounts, and childcare provider/payer/month groups. Its actual costs and allowed amounts are distinct. Detailed contract: [form100-family.md](form100-family.md).
-These additions are not covered by the earlier real-return observations above. RET-O-01 records the outstanding semantic import and summary comparison. [B; schema: lu-income-tax-personal S75]
+A first real import of these sections is described above (December 2026); what that household did not have is still unseen. RET-O-01 records the outstanding semantic import and summary comparison. [B; schema: lu-income-tax-personal S75]
 
 Salary update: missing CIS/CO2 paid amounts now stop output instead of becoming zero. Domestic occupation/pay codes exist in the XSD but require the separate regime/election workflow; see lu-income-tax-personal forms/2025/salary-certificates.md. Contribution-field subtraction and live election/read-back remain RET-O-01. [B/O]
 

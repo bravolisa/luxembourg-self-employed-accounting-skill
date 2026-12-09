@@ -25,7 +25,7 @@ Details and defaults: [references/triage.md](references/triage.md).
 | Charging or deducting VAT, franchise, purchase invoices, VAT returns and boxes, invoices, thresholds | lu-vat |
 | Where a cross-border sale or purchase is taxed, reverse charge, foreign VAT refunds, OSS, EU SME scheme | eu-vat |
 | Profit, deductible expenses, home office, car, depreciation, commuting, municipal business tax, Forms 110/112/113/152/800 | lu-income-tax-business |
-| CCSS contributions, exemptions, the CCSS certificate | lu-social-security |
+| CCSS contributions, exemptions, the CCSS certificate; maternity pay, paternity and parental leave of a self-employed parent | lu-social-security |
 | Bookkeeping duties, balance sheet and P&L, records, bank account, VAT journal entries (PCN) | lu-accounting |
 | Preparing the annual income tax return step by step | lu-annual-return |
 | Form 100 beyond the profit: tax class, household, other income, special expenses, abatements, tax credits (incl. the CII for the self-employed), own home, non-residents, advances, the bulletin | lu-income-tax-personal |

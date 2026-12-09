@@ -32,7 +32,7 @@ The personal income tax return for residents and non-residents. All values and w
 | 8 | P | Pensions and annuities; extra-professional abatement request | 801–824 |
 | 9 | CM | Capital income (interest, dividends) | – |
 | 10 | L | Rental income; interest on the owner-occupied home | 1001–1052 |
-| 11 | D | Miscellaneous income (speculative gains, substantial shareholdings, other services) | … 1129–1138 |
+| 11 | D | Miscellaneous income: substantial shareholdings 1101–1108, gains on private assets 1109–1116 (speculation gains on securities: 1109 / 1110), other services 1117–1124, repayments of old-age provision contracts 1125–1132, totals 1133–1136, dependency contribution 1137–1138 – line by line: speculation-gains.md | 1101–1138 |
 | 12 | EX | Extraordinary income (special rates, arts 131–132 LIR) | – |
 | 13–15 | DS | Special expenses covered by the flat minimum | 1301–1554 |
 | 16 | DS | Special expenses outside the flat minimum (social-security contributions, supplementary pensions, donations, losses carried forward) | 1601–1610 |
@@ -64,7 +64,7 @@ The personal income tax return for residents and non-residents. All values and w
 | 9 | Capital income: (A) interest under the Luxembourg final withholding on savings interest, (B) income subject to Luxembourg withholding (e.g. dividends), (C) income not subject to Luxembourg withholding | – | |
 | 10 | Rental income (L1): built and unbuilt property (with forms 190/210 and 195), co-ownership shares, mineral rights, royalties for IP rights, loss on a building under construction; interest on the owner-occupied home; remaining share of large costs (RGD 31.7.1980) | 1001–1032 | Details: home-and-rental.md |
 | 10 | Owner-occupied home interest (L2): notional rental value is **0%** of the unit value; interest reduces it up to a ceiling by the date the home became available: after 31.12.2023 – **full deduction**; 1.1.2020–31.12.2023 – **€4,000**; 1.1.2015–31.12.2019 – **€3,000**; before 1.1.2015 – **€2,000**; each ceiling is raised by its own amount for the spouse or partner and for each child in the household. From 2023 the value is set by availability, not actual occupation | 1048–1052 | |
-| 11 | Miscellaneous income: sale of substantial shareholdings, speculative gains on assets, miscellaneous services not in another category, certain insurance repayments | … 1129–1138 | |
+| 11 | Miscellaneous income: sale of substantial shareholdings (A: 1101–1108), gains on private assets (B: speculation gain 1109–1112, gain on a later sale 1113–1116), miscellaneous services not in another category (C: 1117–1124), repayments under old-age provision contracts (D, E: 1125–1132); carried forward in 1133–1136 | 1101–1138 | One amount per column, no detail lines: attach a sheet of your own (speculation-gains.md) |
 | 12 | Extraordinary income taxed at special rates (arts 131–132 LIR) – request | – | E.g. gains on cessation |
 
 [C · S1 pp. 5–12]

@@ -11,7 +11,7 @@ It does not add non-resident calculation or new JSON/XML support.
    For independent activity, establish premises/base and attributable profit. Registration alone is insufficient. Record unresolved category or employer facts.
 4. Determine social insurance for each person using social-security `cross-border-work.md`.
    Keep residence institution/A1 decisions separate from tax-day calculations and healthcare rights.
-5. Review the non-resident filing and assimilation route. Preserve separate actual taxable, exempt/rate and eligibility-adjustment amounts. Reconstruct foreign category income using the governing country's rules rather than copying a foreign net total indiscriminately.
+5. Review the non-resident filing and assimilation route. Preserve separate actual taxable, exempt/rate and eligibility-adjustment amounts. Work out foreign income under Luxembourg tax rules rather than copying a foreign net or taxable total. How the tax office then calculates for an assimilated couple – the base that sets the rate and the Luxembourg base that is taxed – with a worked example: personal-tax `cross-border-income.md`.
 6. Review each foreign expense under personal-tax `cross-border-deductions.md`: approved care, targeted reimbursement versus tax relief, insurance contract/roles, qualifying savings products, and ownership/borrowing/availability for the foreign main home.
 7. Use personal-tax `forms/2025/cross-border-and-family.md` for manual PDF requests and taxpayer/spouse exempt columns. Percentage allocation fields are not currency fields.
 8. Retain the foreign-return reporting handoff. Tax paid abroad is not a universal Luxembourg credit. Record any relief-method uncertainty and authority needed to settle it.
@@ -33,7 +33,7 @@ Prior-year returns are history and leads, never proof that the same rule, amount
 
 ## Calculation and verification boundary
 
-The existing household tools do not thereby gain complete non-resident/assimilation, foreign-rate, individual/reallocated or family-transition support. Do not mark a foreign household resident to bypass a validation stop. Record manual working, unresolved facts and the reviewer's identity.
+The existing household tools do not thereby gain complete non-resident/assimilation, foreign-rate, individual/reallocated or family-transition support. One step is covered outside the household file: for a couple assimilated and taxed jointly, personal-tax `scripts/tax_estimate.py` computes the tax from the two taxable incomes worked out by hand (`--world-taxable`, `--lu-taxable`). Do not mark a foreign household resident to bypass a validation stop. Record manual working, unresolved facts and the reviewer's identity.
 Offline schema validity or a filled PDF is not live MyGuichet acceptance or tax correctness.
 RET-O-01 remains open; no live upload or filing was performed by this research release.
 
