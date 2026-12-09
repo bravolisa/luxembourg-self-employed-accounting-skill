@@ -14,6 +14,20 @@ Paper: aggregate benefits into 709/710; they do not consume employer slots 701/7
 
 Annual salary-credit eligibility, tax-card history and complete periods still follow salary-balance-calculator.md. A joint household with article 95a benefits, known `IMAL`, or `includes_cns_advances: true` uses only the separately evidenced full-cap proof described in salary-balance-calculator.md; otherwise it stops the extra-professional calculation pending PIT-O-35. [B/O]
 
+## Parental-leave allowance, and benefits of a self-employed person
+
+**First ask which tax category the person's ordinary income is in.** The benefit follows the income it replaces. [C · lu-income-tax-personal S82 arts 11 n° 1a and 95a]
+
+| Who | The benefit is | Where |
+|---|---|---|
+| An employee – also a company's manager-partner who is taxed as an employee | Employment income (art. 95a); the paying body withholds tax like an employer | A salary record of its own, on the certificate the CAE or the CNS sends |
+| A sole trader or liberal professional (« non-salarié ») | Income of the business or the profession (art. 11 n° 1a): the CNS sickness benefit, the Mutualité's benefit, the maternity benefit, the parental-leave allowance | By the law a receipt of that business. Where the tax office expects it when tax was withheld is open. Rule and open questions: lu-income-tax-business categories-and-forms.md « Benefits that replace a self-employed person's income », IT-O-36 |
+
+- **An employee's parental-leave allowance** is taxed on a tax card that names the CAE as employer; the CAE sends a « certificat de rémunération » at the end of January. [C · lu-income-tax-business S97; lu-income-tax-personal S82 art. 95a d)] The schema's list of pay kinds has no code for it, and none for a sickness benefit the CNS pays directly – `IMAL` is only the benefit advanced by the employer, `IMAT` maternity. Use kind `A` (« Autre (à spécifier) ») with a description such as « Indemnité de congé parental (CAE) ». [C · lu-income-tax-personal S75 for the list; I for the choice] On a real 2025 return such records were imported and shown as « Other (specify) » with their description. [P · lu-income-tax-personal S221]
+- The household file has no `replacement_kind` for parental leave: enter that record by hand in MyGuichet, or in the XML after the build. The workplace commune a benefit record needs is still open (RET-O-03). [B]
+- **Several certificates for one person** – employer, CAE, CNS – are each attached: the form says « le(s) certificat(s) est(sont) à joindre en annexe ». [C · lu-income-tax-personal S1 page 7]
+- **A self-employed person's certificate looks like a salary certificate.** That does not make the benefit salary: the law's category is the business. Read whether tax was withheld. The benefit goes into the return once and tax withheld is claimed once; when tax was withheld, the page is not settled – ask the tax office and say in a note where the benefit stands (lu-income-tax-business categories-and-forms.md). [C for the category; O for what the tax office expects – IT-O-36]
+
 ## Certified payroll exemptions
 
 A source certificate may have `exemptions[]`: one `HSUP` and/or one `SJFE`, each with `amount`, `included_in_gross: true`, `certified_exempt: true`, `eligibility_evidence`, `contributions_reconciled: true`, `not_deducted_elsewhere: true`. HSUP additionally requires established `private_sector_eligible_overtime: true`, `not_senior_manager: true`. These are evidence assertions, not switches to make ordinary pay exempt. Review each certified exemption and deductible contribution amount. [B; C · lu-income-tax-personal S82 art. 115; lu-income-tax-personal S155; lu-income-tax-personal S112]

@@ -2,11 +2,13 @@
 # Copyright 2026 BravoLisa (https://bravolisa.lu) – https://github.com/bravolisa/luxembourg-self-employed-accounting-skill
 # SPDX-License-Identifier: Apache-2.0
 """Estimate a resident household's Luxembourg income tax for one year, and what extra deductions would save.
+Also: the tax of a non-resident married couple assimilated to residents and taxed jointly (art. 157ter LIR).
 
 Usage:
     python tax_estimate.py --year 2026 --taxable 80000 --class 2 --both-professional --extra-professional-amount 4500 --profit 30000 --withheld 6000 --advances 1000
     python tax_estimate.py --household household.json [--year 2026] [--advances 4800]
     ... --what-if special=9000 --what-if business=2000 --what-if household-help=5400   (repeatable)
+    python tax_estimate.py --year 2025 --world-taxable 77609.36 --lu-taxable 52920 --both-professional --extra-professional-amount 4500 [--withheld 5000]
 
 The year: taxable income (Form 100 box 2038) − abatements (the extra-professional abatement when both
 spouses have professional income; --abatement for others) → rounded down to €50 → the scale (class 2:
@@ -31,8 +33,21 @@ What-if (references/deduction-review.md), each option alone and then all togethe
                     dependency on all of it), taxable income falls by X less the deductible CCSS saved,
                     and the credits follow the new profit. The CCSS saving comes with the regularisation.
 
+Assimilated non-resident couple (--world-taxable with --lu-taxable; rules and a worked example:
+references/cross-border-income.md). You work out two taxable incomes by hand and the script does the rest:
+  --world-taxable   the base that sets the rate: Luxembourg income plus the foreign income of both spouses,
+                    each under Luxembourg rules, less the special expenses of both (the foreign spouse's
+                    compulsory contributions included). The extra-professional abatement comes off here only.
+  --lu-taxable      the Luxembourg base: Luxembourg income less the special expenses that belong to it.
+Rate base rounded down to €50 → class-2 scale tax → global rate = tax ÷ base, cut (not rounded) to two
+decimals → Luxembourg base rounded down to €50 × rate, cut to the euro → + Employment Fund surcharge, cut to
+the euro → − tax withheld − advances. Method: ACD circular L.I.R. n° 157ter/1 of 21 March 2019, examples 2
+and 3; cutting the rate and the tax is how its printed figures come out, no sentence of it says so.
+Tax years 2025 and 2026, joint taxation only. It stops for individual taxation, other abatements, business
+profit, a base above the higher-surcharge threshold and a tax below the small-tax limit.
+
 Supported 2025 class 1a and bounded CIM: forms/2025/form100-deductions.md in lu-annual-return.
-Not covered (the script says so): other child reductions, non-residents and the 15% minimum,
+Not covered (the script says so): other child reductions, other non-residents and the 15% minimum,
 extraordinary income, the overtime credit and pension/mixed-category credit reconciliation.
 2025 ordinary salary households use explicit salary_balance facts (salary-balance-calculator.md);
 partial credit periods, special regimes and ambiguous small-recovery grouping stop for review. Figures: lu-tax-core/data/tool-figures.json. An estimate – the ACD's bulletin decides.
@@ -204,6 +219,90 @@ def estimate(year, taxable, tax_class, both_professional=False, profits=None, wi
             "salary_context": salary_context, "single_parent_reconciliation": single_parent, "notes": notes}
 
 
+ASSIMILATION_YEARS = (2025, 2026)  # art. 157ter read in the law in force for each of these years
+
+
+def global_rate(tariff_tax, rate_base):
+    """Art. 157ter: the tariff tax on the rounded rate base as a percentage of that base, cut – not rounded –
+    to two decimals, as the figures of ACD circular L.I.R. n° 157ter/1 (examples 2 and 3) come out."""
+    if D(rate_base) <= 0:
+        return D(0)
+    return (D(tariff_tax) * 100 / D(rate_base)).quantize(D("0.01"), rounding=ROUND_FLOOR)
+
+
+def rate_tax(lu_base, rate, fund_percent):
+    """Tax on the Luxembourg base at the global rate, cut to the euro; the Employment Fund surcharge is added
+    afterwards and the total is cut to the euro again. Returns (tax, surcharge, total)."""
+    tax = floor(D(lu_base) * D(rate) / 100)
+    surcharge = tax * D(fund_percent) / 100
+    return tax, surcharge.quantize(D("0.01")), floor(tax + surcharge)
+
+
+def assimilated_estimate(year, world_taxable, lu_taxable, both_professional=False, extra_professional_amount=None,
+                         withheld=0, advances=0):
+    """A non-resident married couple assimilated to residents and taxed jointly (art. 157ter LIR): the worldwide
+    base sets the rate, the Luxembourg base is taxed. Rules: references/cross-border-income.md."""
+    if year not in ASSIMILATION_YEARS:
+        sys.exit(f"assimilation: verified for tax years {ASSIMILATION_YEARS[0]} and {ASSIMILATION_YEARS[1]} only")
+    f = figures(year)
+    world, lu = D(world_taxable), D(lu_taxable)
+    for name, value in (("--world-taxable", world), ("--lu-taxable", lu)):
+        if not value.is_finite() or value < 0:
+            sys.exit(f"assimilation: {name} must be a taxable income of zero or more; a negative base needs review by hand")
+    if both_professional and extra_professional_amount is None:
+        sys.exit("extra-professional allowance: provide the reviewed amount after each spouse's income limit and tax-liability period")
+    extra_prof = D(extra_professional_amount or 0)
+    if not extra_prof.is_finite() or extra_prof < 0 or extra_prof > D(f["extra_professional_abatement"]):
+        sys.exit("extra-professional allowance: reviewed amount outside the supported range")
+    if extra_prof and not both_professional:
+        sys.exit("extra-professional allowance: this calculator supports only the reviewed joint professional-income case")
+    rate_side = income_tax(world - extra_prof, 2, f)  # class 2 on the base that sets the rate; the abatement only here
+    lu_base = max(floor(lu, f["rounding_step"]), D(0))
+    threshold = D(f["employment_fund_threshold_class2"])
+    if rate_side["base"] > threshold or lu_base > threshold:
+        sys.exit("assimilation: a base above the higher-surcharge threshold of class 2 – which base decides the surcharge is not established; work it out by hand")
+    rate = global_rate(rate_side["scale_tax"], rate_side["base"])
+    tax, surcharge, total = rate_tax(lu_base, rate, f["employment_fund_rate"])
+    if D(0) < tax < D(f["minimum_tariff_tax"]):
+        sys.exit("assimilation: tax below the small-tax limit – how that rule applies to the Luxembourg base is not established; work it out by hand")
+    raw_balance = total - D(withheld) - D(advances)
+    # LIR 154(2): positive final balance floors to euros; 154(7) does not erase refund cents.
+    balance = floor(raw_balance) if raw_balance > 0 else raw_balance
+    return {"mode": "assimilated", "year": year, "class": 2, "world_taxable": world,
+            "extra_professional_abatement": extra_prof, "rate_base": rate_side["base"],
+            "rate_scale_tax": rate_side["scale_tax"], "global_rate": rate, "lu_taxable": lu, "lu_base": lu_base,
+            "scale_tax": tax, "surcharge": surcharge, "tax": total, "amount_before_payments": total,
+            "withheld": D(withheld), "advances": D(advances), "balance_before_rounding": raw_balance,
+            "balance_rounding": balance - raw_balance, "balance": balance,
+            "notes": ["the rate and the tax are cut, not rounded, as the ACD circular's examples print them",
+                      "salary tax credits paid or retained through payroll are not reconciled here"]}
+
+
+def print_assimilated(r):
+    print(f"Tax year {r['year']}, class 2 – non-resident couple assimilated to residents (art. 157ter), taxed jointly")
+    print("  1. The base that sets the rate (worldwide income of both spouses)")
+    print(f"     taxable income                {eur(r['world_taxable']):>14}")
+    if r["extra_professional_abatement"]:
+        print(f"     − extra-professional abatement {eur(r['extra_professional_abatement']):>13}")
+    print(f"     base (rounded down to €50)    {eur(r['rate_base']):>14}")
+    print(f"     class-2 scale tax             {eur(r['rate_scale_tax']):>14}")
+    print(f"     global rate (cut to 2 decimals) {str(r['global_rate']) + '%':>12}")
+    print("  2. The Luxembourg base (what Luxembourg taxes)")
+    print(f"     taxable income                {eur(r['lu_taxable']):>14}")
+    print(f"     base (rounded down to €50)    {eur(r['lu_base']):>14}")
+    print(f"     tax at the global rate        {eur(r['scale_tax']):>14}")
+    print(f"     + Employment Fund surcharge   {eur(r['surcharge']):>14}")
+    print(f"     = income tax                  {eur(r['tax']):>14}")
+    print(f"  − tax withheld                   {eur(r['withheld']):>14}")
+    print(f"  − advances paid                  {eur(r['advances']):>14}")
+    if r["balance_rounding"]:
+        print(f"  final-balance rounding           {eur(r['balance_rounding']):>14}")
+    print(f"  = {'balance to pay' if r['balance'] >= 0 else 'refund':30} {eur(abs(r['balance'])):>14}")
+    for note in r["notes"]:
+        print(f"  note: {note}")
+    print("An estimate: the ACD's bulletin decides. You work out the two taxable incomes; what goes in which base is in cross-border-income.md.")
+
+
 def what_if(args, options):
     """Tax and CCSS saved by extra deductions – each alone, then together."""
     f = figures(args["year"])
@@ -260,7 +359,7 @@ def from_household(path, year=None, advances=None):
     sys.path.insert(0, str(HOUSEHOLD_MODULE))
     import form100_household as hh  # lu-annual-return: the household file and its indicative check
     h = hh.load(path)
-    if year and int(year) != int(h["tax_year"]) and any(h.get(k) for k in ("consumer_loans", "donations", "single_parent_credit", "salary_costs", "occupational_pension", "voluntary_contributions", "medical_expenses", "partnership")):
+    if year and int(year) != int(h["tax_year"]) and any(h.get(k) for k in ("consumer_loans", "donations", "single_parent_credit", "salary_costs", "occupational_pension", "voluntary_contributions", "medical_expenses", "partnership", "securities_sales")):
         sys.exit("new deduction fields: re-establish eligibility and ceilings before estimating another year")
     deduction_context = {"donations": bool(h.get("donations")), "medical": bool(h.get("medical_expenses"))}
     if h.get("salaries"):
@@ -306,6 +405,8 @@ def main():
     ap.add_argument("--household", help="Form 100 household file (lu-annual-return form100-tools.md)")
     ap.add_argument("--year", type=int)
     ap.add_argument("--taxable", type=float, help="taxable income, Form 100 box 2038")
+    ap.add_argument("--world-taxable", type=str, help="assimilated non-resident couple (art. 157ter): taxable income of the base that sets the rate – worldwide income of both spouses less the special expenses of both; use with --lu-taxable")
+    ap.add_argument("--lu-taxable", type=str, help="assimilated non-resident couple: taxable income of the Luxembourg base")
     ap.add_argument("--class", dest="tax_class", type=lambda x: x if x == "1a" else int(x), choices=(1, 2, "1a"))
     ap.add_argument("--both-professional", action="store_true", help="class 2: qualifying professional income, with a separately reviewed allowance")
     ap.add_argument("--extra-professional-amount", type=str, help="reviewed allowance after art. 129b income and liability-period limits")
@@ -318,6 +419,21 @@ def main():
                     help="special, abatement, household-help or business")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+
+    if a.world_taxable is not None or a.lu_taxable is not None:
+        if a.world_taxable is None or a.lu_taxable is None or a.year is None:
+            ap.error("assimilation: give --year, --world-taxable and --lu-taxable together")
+        if a.tax_class not in (None, 2):
+            ap.error("assimilation: joint taxation in class 2 only; individual taxation is not covered")
+        if a.household or a.taxable is not None or a.profit is not None or a.spouse_profit is not None or a.abatement or a.what_if:
+            ap.error("assimilation: not with --household, --taxable, --profit, --spouse-profit, --abatement or --what-if (other abatements are worked out per base by the tax office)")
+        r = assimilated_estimate(a.year, a.world_taxable, a.lu_taxable, a.both_professional, a.extra_professional_amount,
+                                 a.withheld, a.advances or 0)
+        if a.json:
+            print(json.dumps({"estimate": r, "what_if": {}}, default=str, indent=2))
+        else:
+            print_assimilated(r)
+        return
 
     if a.household:
         args = from_household(a.household, a.year, a.advances)

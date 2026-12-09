@@ -17,8 +17,29 @@ _Figures in this file: 2025–2026. The year files in `figures/` win if they dif
 - **Registered partners** (law of 9 July 2004, or a comparable foreign partnership) are taxed jointly only **on joint request**, if the partnership lasted the whole year (1 January – 31 December) and they lived together all year. [C · S2]
 - **Unmarried couples without a registered partnership** are two separate tax households. [C · S38]
 - A resident married to a **non-resident**: joint taxation only on joint request and only if the resident spouse earns at least 90% of the household's professional income in Luxembourg. [C · S2]
-- Spouses or partners taxed jointly are **jointly liable** for the whole tax; the balance cannot be split between them. [C · S38]
+- Spouses or partners taxed jointly are **jointly liable** for the whole tax: persons assessed together are joint debtors, and the ACD calls them « solidairement et indéfiniment responsables pour régler le solde à payer ». The tax office does not split a balance due: « Une ventilation du solde en fonction de la part à payer individuellement … n'est pas possible ». [C · S67 § 7(2); S38 question 6.5] How a couple can share the bill between themselves: « Sharing a joint tax bill », below.
 - The extra-professional abatement for qualifying couples who both work (also when one is self-employed), limited by each spouse's relevant net income: extraordinary-charges-and-abatements.md. [C · S2]
+
+## Sharing a joint tax bill between the spouses
+
+« How much of the balance is mine, and how much is yours? » – a common question when both earn, and the usual one when both are self-employed.
+
+- **Towards the tax office there is one debt.** Each spouse owes the whole of it; the office may claim all of it from either. [C · S67 § 7(2); S38 question 6.5] So any split of a balance due is a private arrangement between the two; an agreement between them – also in a divorce – changes nothing for the tax office. [I]
+- **Refunds are different.** When the spouses are separated, divorcing or divorced at the time of a refund, the ACD itself works out each one's share, in proportion to what was paid for each. [C · S232; S38 question 6.2]
+- **The only way to get two bills is individual taxation** on joint request (art. 3ter), by 31 December of the year after the tax year, not revocable. In its « pure » form each is taxed on his or her own income in class 1; with reallocation, the income is shared and the law splits forced collection between the two by each one's own tax. Compare the total first: in the pure form the two class-1 taxes together are often higher than the joint tax – €2,546 higher in the example below. [C · S82 art. 3ter; S86 art. 6 (§ 7bis of the Steueranpassungsgesetz); S92]
+
+**Ways to share a joint balance** – none is in the law; the couple chooses. They can give very different answers for the same household, so show at least two. [B]
+
+| Key | How | What it does |
+|---|---|---|
+| By income | Each pays the share of the total tax that equals his or her share of the household's taxable income; then take off what each already paid (tax withheld on that person's pay, advances that person paid). | Simple. The benefit of the joint scale is shared in proportion to income. |
+| By stand-alone tax | Work out what each would pay alone in class 1 on his or her own income (`tax_estimate.py`, once per spouse); share the real joint tax in the proportion of those two amounts; then take off what each already paid. | The higher earner carries most of the bill and gets most of the benefit of joint taxation. Closest to « what would I pay on my own ». |
+| By what was not yet taxed | Income taxed at source is treated as settled; the balance goes to the income that had no withholding or too little – a business profit, a gain, rent. | Simple, but the spouse with salary alone may then pay nothing even if the joint rate rose because of that salary. |
+
+- Deductions that belong to the household – insurance, the home loan's interest, childcare – have to be given to one spouse or shared before the first two keys can be applied. Decide that first and write it down. [B]
+### Worked example: sharing a joint balance
+
+Invented figures, 2025, a couple without children, no credits. A has a taxable income of €70,000, B of €30,000: together €100,000. Joint tax in class 2: €15,709. Alone in class 1, A would pay €16,118 and B €2,137 – €18,255 together, so joint taxation saves the couple €2,546. By income: A 70% = €10,996.30, B 30% = €4,712.70. By stand-alone tax: A 16,118 ÷ 18,255 = 88.29% = €13,870.04, B 11.71% = €1,838.96. Each then takes off the tax already withheld or paid in advance for that person. [B; the tax amounts are computed with `tax_estimate.py` – scale-and-calculation.md]
 
 ## Separation, divorce, death
 

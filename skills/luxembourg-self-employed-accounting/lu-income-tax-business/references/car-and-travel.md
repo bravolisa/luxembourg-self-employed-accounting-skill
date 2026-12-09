@@ -34,14 +34,19 @@ Never claim the same km as both commuting and business trips. [I]
 ## 3. Commuting deduction (tax year 2025)
 
 - Forms 112 (lines 58–61) and 152 (lines 54–57) carry the « Déduction forfaitaire des frais de déplacement entre le domicile et le lieu d'activité »: units × €99; « les 4 premières unités ne sont pas prises en compte et la déduction est limitée à 2 574 € ». [C · S4, S5]
-- Units measure the distance between the home commune and the work commune, whatever the means of transport. [C · S6] The table of units between communes was updated from tax year 2023 (ministerial regulation of 6 March 2023, after two commune mergers). [C · S55] A pair not listed in the table counts as 30 units. [I · BravoLisa app reference data]
+- Units measure the straight-line distance in kilometres between the seat (« chef-lieu ou siège ») of the home commune and that of the work commune, whatever the means of transport. [C · S90 art. 1; S6]
+- **The table in force** is the annex of the ministerial regulation of 6 March 2023, from tax year 2023: 100 communes, after the mergers of Grosbous/Wahl and Bous/Waldbredimus. [C · S89; S55] It lists a pair only when the distance is under 30 units. The skill carries it as data: lu-tax-core `data/commuting-units-from-2023.csv` – 3,002 pairs, commune names as the Mémorial prints them (« Groussbus-Wal », « Redange/Attert », « Rosport-Mompach », « Erpeldange-sur-Sûre »). A merged commune has one seat and one line: the old communes' names are gone. [C · S89]
+- **A pair of Luxembourg communes that is not in the table counts for 26 units**, the maximum: « est à mettre en compte à hauteur de 26 unités d'éloignement ». [C · S91 art. 2] (Until December 2026 this file said « 30 units » as our own reading – the same result, 30 less the first 4.)
+- **Home and work in the same commune**: the table has no entry and no text gives a figure. There is no distance between two commune seats, so there is no deduction. [I]
+- **Home or work abroad** is not in the table. For a non-resident the distance from the home to the commune where the person enters Luxembourg is worked out « par analogie » and added to the Luxembourg part; a total above 30 units counts for 26. [C · S90 art. 1(2); S91 art. 2] Since 1 January 2023 the mirror rule holds for a resident who works in a German, Belgian or French commune, and with home and work both abroad the actual kilometres count, above the first four and up to 30; both apply to the self-employed deduction too. [C · S92] Work these out by hand and keep the working.
+- **On the form** the units box of Forms 112 and 152 is multiplied by €99 as it stands: enter the counted units (the distance less 4, at most 26), not the distance from the table. [C · S4, S5 – the forms' own calculation]
 - Maximum: 26 counted units = €2,574 – amounts set by the regulation of 21 December 2012, applying from tax year 2013. [C · S54; S8]
 - Home is the only place of work → no commuting deduction. [I]
 - Legal basis: art. 46 n° 9 LIR and the grand-ducal regulation of 28 December 1990 (amended 1999, 2001, 2012). Commuting costs reduce profit **only** through this flat deduction. [C · S28 art. 46 n° 9; S50 art. 1]
 - It covers all home–work travel costs; actual home–work costs already booked (fuel, car costs for those km) **must be added back** to profit. Business trips stay at actual cost – keep home–work km out of the car's business share. [C · S50 art. 3]
 - It may not create or increase a loss: it is cut to the extent it would produce one. [C · S28 art. 46 n° 9; S51]
 - Part of the year taxable: 1/12 per month, a started month counting as a full one. Several businesses: the place farthest from home, but each business gets its own deduction when profits are determined separately. A move or a new place counts only if the units go up, from the month of the change. [C · S51]
-- Calculator: `scripts/commuting_deduction.py --units <n>`.
+- Calculator: `scripts/commuting_deduction.py --units <n>`, or `--home-commune <A> --work-commune <B>` to look the pair up in the table. It gives the counted units for the form and the amount; it does not apply the part-year rule or the loss limit.
 
 ## 4. Car costs and km record
 

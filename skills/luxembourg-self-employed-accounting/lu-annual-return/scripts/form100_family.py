@@ -15,6 +15,7 @@ import form100_events as events
 
 SIDES = ('taxpayer', 'spouse')
 BENEFITS = ('family_allowance', 'study_aid', 'volunteer_aid')
+RELATIONS = ('EDESC', 'EADOP', 'ECONJ', 'ERECD', 'AU')  # the schema's type_Motif_Ajout_Enfant
 EU = set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split())
 
 
@@ -162,6 +163,10 @@ def validate(h):
             need(c['benefit_recipient'] in ('CT', 'NO'), 'children: payments to another parent need assignment review')
         if c.get('previous_reduction') is not None:
             need(c['previous_reduction'] in ('CT', 'AP', 'DP', 'NO'), 'children: invalid previous_reduction code')
+        if c.get('relation') is not None:
+            need(c['relation'] in RELATIONS, 'children: relation must be EDESC (own child), EADOP (adopted), ECONJ (spouse\'s child), '
+                 'ERECD (taken in permanently) or AU (other, with relation_other)')
+            need((c['relation'] == 'AU') == bool(c.get('relation_other')), 'children: relation_other goes with relation AU, and only with it')
         kind = group(c, h['tax_year'])
         if kind == 'student':
             need(c.get('education') in ('university', 'vocational') and c.get('institution') and c.get('continuous_full_time_over_year') is True,
@@ -187,7 +192,8 @@ def validate(h):
         for loan in loans:
             need(loan.get('creditor') and loan.get('nature') == 'FH', 'own_home: creditor and mortgage nature FH required; bridging loans not covered')
             need(loan.get('acquisition_only') is True, 'own_home: non-acquisition/mixed loan needs review')
-            need(iso(loan.get('start'), 'own_home loan start') <= date(int(h['tax_year']), 12, 31), 'own_home: loan starts after year')
+            if loan.get('start') is not None:  # optional in the schema; a bank's yearly certificate often leaves it out
+                need(iso(loan['start'], 'own_home loan start') <= date(int(h['tax_year']), 12, 31), 'own_home: loan starts after year')
             money(loan.get('balance_31_dec'), 'own_home balance_31_dec')
             paid = money(loan.get('interest'), 'own_home interest')
             subsidy = money(loan.get('subsidies'), 'own_home subsidies')
@@ -318,6 +324,10 @@ def add_children(d, h):
         ident = f'CHILDREN{i}'
         d.add('personne').add('ID_PERSONNE', ident)
         child = node.add('Enfant', G1078_ID_PERSONNE=ident)
+        if c.get('relation'):  # MyGuichet asks for it when the file leaves it out
+            child.add('ENF_MOT_MAN', c['relation'])
+            if c['relation'] == 'AU':
+                child.add('ENF_MOT_MAN_AUT', c['relation_other'])
         child.add('ENF_NOM', c['last_name'])
         child.add('ENF_PRE', c['first_name'])
         if c.get('national_id'):
@@ -326,10 +336,16 @@ def add_children(d, h):
         child.add('ENF_DAT_NAI', birth(c).isoformat())
         child.add('ENF_MAR', False)
         child.add('ENF_PAR', False)
-        child.add('ENF_MEN_CHG', 'DP' if c['custody'] == 'both_parents' else 'SP')
-        child.add('ENF_MEN_ALL', c['benefit_recipient'])
+        # « Vous » is the household that files. For parents taxed jointly the answer is SP (« Vous uniquement »):
+        # MyGuichet refused DP on a real 2025 upload (8 December 2026) although the published schema lists it.
+        # For the same reason an allowance paid to either of the two jointly taxed parents, or to both, is written
+        # as CT (« par vous-même »): AP would say a parent outside the household received it.
+        joint = c['custody'] == 'both_parents'
+        you = lambda code: 'CT' if joint and code in ('DP', 'AP') else code
+        child.add('ENF_MEN_CHG', 'SP')
+        child.add('ENF_MEN_ALL', you(c['benefit_recipient']))
         if c.get('previous_reduction'):
-            child.add('ENF_MEN_MOD_ANT', c['previous_reduction'])
+            child.add('ENF_MEN_MOD_ANT', you(c['previous_reduction']))
         child.add('ENF_HAB_CONT', 'AP' if c.get('studies_away') else 'MT')
         child.add('ENF_UNI_EXI', c.get('education') == 'university')
         child.add('ENF_FPR_EXI', c.get('education') == 'vocational')
@@ -340,7 +356,9 @@ def add_children(d, h):
         for key, benefit in (('CAE', 'family_allowance'), ('CES', 'study_aid'), ('SNI', 'volunteer_aid')):
             child.add(f'ENF_ALL_{key}', benefit in c['benefits'])
         child.add('ENF_MOD_IMP', c['request_rebate'])
-        child.add('ENF_HAB_AUT_PAR', c['custody'] == 'both_parents')
+        # « L'autre parent » is a parent outside the household that files: none in the supported cases
+        # (jointly taxed parents, or a sole parent). The accepted 2025 upload carried false.
+        child.add('ENF_HAB_AUT_PAR', False)
         if h.get('single_parent_credit'):
             row = next(x for x in h['single_parent_credit']['support'] if x['child'] == i)
             child.add('ENF_CRE_IMP', True)
@@ -369,7 +387,8 @@ def add_home(node, h, f):
         l.add('NEX_NAT_DETTE', loan['nature'])
         l.add('NEX_MNT_DETTE_31DEC', Decimal(str(loan['balance_31_dec'])))
         l.add('NEX_100P_DETTE_ACQ', True)
-        l.add('NEX_DATE_DEB_PRET', loan['start'])
+        if loan.get('start'):
+            l.add('NEX_DATE_DEB_PRET', loan['start'])
         net = money(loan['interest'], 'interest') - money(loan['subsidies'], 'subsidies')
         tp = (net/2).quantize(Decimal('.01'), rounding=ROUND_HALF_UP) if h.get('spouse') else net
         l.add('NEX_INT_OCC_CONT', tp)

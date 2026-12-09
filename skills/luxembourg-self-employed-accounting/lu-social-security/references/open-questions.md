@@ -32,6 +32,27 @@ Answer an open point by saying it is not settled, giving the working answer with
 - Who can settle: CCSS.
 - Status: open
 
+## SS-O-10 · A self-employed woman's maternity leave: CCSS contributions, and a business that goes on earning
+- Question: For the months of maternity leave, does the CCSS bill a self-employed woman contributions, and on which base – her usual base, or the maternity pay the CNS pays her? And what counts as « un autre revenu professionnel » when the business goes on earning – invoices for earlier work being paid, staff or a partner carrying on – and does the CNS ask her to declare that she stops working?
+- Why it matters: Cash planning for the leave, and the answer to « do I still pay the CCSS while on leave? ».
+- Working answer: She stays affiliated and files no exit declaration; the CCSS counts replacement income from social security as professional income. Expect contributions to go on, and ask the CCSS before the leave. No official page describes the billing of these months. The benefit cannot be combined with other professional income: she does not work during the leave, and asks the CNS beforehand what it expects when money for earlier work still comes in; a declaration to sign is described only for the adoption leave. [I · S28 art. 25; O]
+- Who can settle: CCSS for the contributions; CNS (Indemnités pécuniaires) for the income.
+- Status: open
+
+## SS-O-11 · The ten days at a birth for a self-employed parent: amount, documents, tax
+- Question: How is the « montant de référence » of the State's allowance turned into an hourly amount; which documents does a self-employed person attach in place of payslips; and is the allowance subject to tax and to social contributions?
+- Why it matters: The amount to expect, a complete file within the five months, and the bookkeeping entry.
+- Working answer: The base is the pension contribution base of the last contribution year, capped at five times the hourly minimum wage, from the seventeenth hour. Attach the birth certificate at least and ask the Ministry's service what else it wants. On tax and contributions nothing was found: do not state a treatment as settled. [C · S55 for the base and the cap; O for the rest]
+- Who can settle: Ministry of Labour (Service Pappecongé); ACD and CCSS for tax and contributions.
+- Status: open
+
+## SS-O-12 · A late parental-leave request by a self-employed parent
+- Question: Does the CAE accept the request of a self-employed parent that arrives after the two months (first leave) or four months (second leave) the law sets?
+- Why it matters: Many parents ask after the birth; the first leave is lost if it does not follow the maternity leave.
+- Working answer: Keep the law's time limits. The code itself foresees a late request: the allowance is then paid « dès que l'instruction du dossier par la Caisse est terminée » rather than from the due month – but that says nothing about a first leave that no longer follows the maternity leave. The CAE's written tolerance – the time limits « ne sont opposables que par votre employeur » – is for employees; for a self-employed parent the notice goes to the CAE itself. [C · S28 arts 307(8), 308(2); S62; O]
+- Who can settle: CAE.
+- Status: open
+
 ## Settled
 
 | Was | Settled | Where the rule lives now |

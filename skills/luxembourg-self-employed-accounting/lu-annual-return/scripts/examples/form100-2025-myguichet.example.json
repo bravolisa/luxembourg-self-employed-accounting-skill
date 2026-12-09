@@ -22,7 +22,7 @@
  "insurance": [
   {"insurer": "Caisse mutuelle Exemple", "risk": "AM", "paid_by": "taxpayer", "amount": 380},
   {"insurer": "Assurances Exemple S.A.", "risk": "RC", "paid_by": "taxpayer", "amount": 140},
-  {"insurer": "Assurances Exemple S.A.", "risk": "AV", "paid_by": "taxpayer", "amount": 1200}
+  {"insurer": "Assurances Exemple S.A.", "risk": "AV", "paid_by": "taxpayer", "amount": 1200, "contract_start": "2016-05-01", "contract_end": "2041-04-30"}
  ],
  "pension_plans": [
   {"holder": "taxpayer", "insurer": "Assurances Exemple S.A.", "start": "2017-03-01", "end": "2049-03-31", "amount": 3200, "pepp": false},

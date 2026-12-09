@@ -3,6 +3,7 @@
 ## Business side
 
 - [ ] List of sales invoices for the year (and receipts by date, for the simplified method)
+- [ ] Sales through a marketplace: the platform's yearly statement – gross sales, fees, payouts – and the figures it reported to the tax office; VAT returns filed in another country
 - [ ] Purchase invoices and receipts, with proof of payment
 - [ ] Bank statements of the business account (and private account where business payments went through it)
 - [ ] VAT returns filed for the year (or the simplified return) and the recapitulative statements
@@ -17,13 +18,18 @@
 ## Personal side (rest of Form 100 – lu-income-tax-personal)
 
 - [ ] CCSS contribution certificate for the year
-- [ ] Mutualité (MDE) reimbursements received
+- [ ] Mutualité (MDE) reimbursements received; a self-employed person's sickness, maternity or parental-leave benefit and its certificate from the CNS or the CAE – income of the business, not salary (lu-income-tax-business categories-and-forms.md)
+- [ ] Both spouses self-employed: every item of the business side once for each business – two CCSS certificates, two sets of annexes, two receipts lists (GUIDE.md step 1)
 - [ ] Commuting: home and work communes (distance units)
-- [ ] Household: marriage, partnership (certificate), separation, divorce or death during the year; children's dates of birth and whether family allowance was paid; maintenance paid or received
-- [ ] Other income: salary and pension certificates; bank statements of interest and dividends (withholding certificates); rental income and costs (Form 190/210), loan statements for a rented flat
+- [ ] Identity: for the spouse too, a phone number and an e-mail address – MyGuichet asks for them
+- [ ] Household: marriage, partnership (certificate), separation, divorce or death during the year; each child's relation to the household (own child, adopted, the spouse's child, taken in); children's dates of birth and whether family allowance was paid; maintenance paid or received
+- [ ] Other income: salary and pension certificates – also those the CAE (parental leave) and the CNS (sickness benefit) send; bank statements of interest and dividends (withholding certificates); rental income and costs (Form 190/210), loan statements for a rented flat
+- [ ] A securities account, also abroad: the broker's yearly report with every sale and the lot it closed – purchase date and cost, sale date and proceeds, fees – and the currency of the report (it does not always say). Sales within six months can be taxable (lu-income-tax-personal speculation-gains.md)
 - [ ] Own home: loan interest certificate, date the home became available
 - [ ] Special expenses: insurance premiums, consumer-loan interest, home-savings and private-pension certificates, supplementary pension certificate (self-employed), donation receipts
-- [ ] Abatements: childcare and household-help invoices, medical costs not reimbursed, disability certificate
+- [ ] Insurance – ask before copying the insurer's certificate: is a policy already a business cost (professional liability)? Then it is not a special expense. For a life insurance: the contract's start and end dates and whether it pays out in case of life (under ten years, no deduction) or covers death only
+- [ ] A loan with a death-cover insurance: first what the loan is for – the home, another asset, or nothing bought. It decides the interest category and whether the insurance premium is deductible at all (lu-income-tax-personal special-expenses.md, mortgage-death-insurance.md)
+- [ ] Abatements: childcare and household-help invoices – the monthly amounts, not only the provider's yearly certificate – medical costs not reimbursed, disability certificate
 
 ## Deadlines
 

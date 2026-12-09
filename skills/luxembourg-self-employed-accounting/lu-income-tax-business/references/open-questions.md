@@ -144,6 +144,41 @@ Answer an open point by saying it is not settled, giving the working answer with
 - Who can settle: ACD.
 - Status: open
 
+## IT-O-32 · Marketplace sales on the simplified method: gross sales or net payout
+- Question: When a platform collects the customers' payments and pays the seller the price less its fees, are the seller's receipts the customers' prices or the payout?
+- Why it matters: It changes the receipts, the turnover of the €100,000 bookkeeping test and whether the fees appear as a named expense. The platform reports the net amount to the ACD.
+- Working answer: Gross sales as receipts, the platform's fees as an operating expense (Form 152 line 6 with the platform's name), and a bridge to the platform's reported figures in the receipts annex. No law, regulation, circular or ACD page was found; circular 18/5's « montant brut » means VAT included. [I · S21, S93]
+- Who can settle: ACD.
+- Status: open
+
+## IT-O-33 · VAT paid to another country's tax office in the profit on the simplified method
+- Question: Is VAT that a Luxembourg seller pays to another member state's tax office (stock held there) an operating expense on the simplified method, and on which line of Form 152?
+- Why it matters: A seller with stock abroad can pay large amounts; Form 152 line 22 names the Luxembourg administration only.
+- Working answer: An operating expense of the year it is paid, on a blank line with a clear caption. Art. 45(1) covers costs caused by the business and art. 12 n° 3 refuses only personal taxes; no official text deals with foreign VAT in the profit. [I · S52, S3, S95]
+- Who can settle: ACD.
+- Status: open
+
+## IT-O-34 · A yearly fee for next year paid at the end of December
+- Question: Is a membership, subscription or premium for year N+1, paid in the last days of December N, an expense of N (the year of payment) or of N+1 (a periodic expense paid « peu de temps » before the year it belongs to)?
+- Why it matters: It decides the year of deduction; the law gives no number of days and does not say whether a yearly fee is « périodique ».
+- Working answer: The year of payment. Paid in November or early December, nothing moves it. For a payment in the last two weeks of December, say which year was chosen and keep the same treatment every year. The only official figure for « peu de temps » is the ACD's « plus ou moins 2 semaines », given for rent. [I · S3 art. 108; S94]
+- Who can settle: ACD; the parliamentary commentary on art. 108 was not read.
+- Status: open
+
+## IT-O-35 · A liberal professional who also resells goods: one business or two
+- Question: Does a liberal-profession filer who also buys goods and resells them (printed books, for example) run a separate commercial business, with Form 110 and municipal business tax, or may the sales stay in the liberal profit?
+- Why it matters: It decides the forms, the municipal business tax, the stock tests of the simplified method and possibly the business permit.
+- Working answer: A lasting purchase and resale is a commercial business beside the practice (the Cour administrative calls purchase for resale commercial; a side activity is classified by its own nature). Small sales tied to the service are a border case – ask the tax office. No text on one person with both activities was found. [I · S63, S68] Related: IT-O-23 (Form 110 line 95 with both activities), IT-O-24 (two commercial activities of one person).
+- Who can settle: ACD (the tax office of the person).
+- Status: open
+
+## IT-O-36 · Sickness benefit and parental-leave allowance of a self-employed person: page of the return and tax withheld
+- Question: Where does the tax office expect the CNS cash sickness benefit and the CAE parental-leave allowance of a sole trader or liberal professional – in the business or professional profit, or on the salary page as the « certificat de rémunération » suggests – and is tax withheld from them?
+- Why it matters: The page decides the flat deduction for employment costs, which tax credit applies and where tax withheld is credited. Art. 11 n° 1a LIR puts these benefits in the category they replace; the certificates look like salary certificates.
+- Working answer: The category is the business or the profession, by the law. Whatever page is used, the benefit is declared once and tax withheld is claimed once, with a note saying where and why; when the certificate shows tax withheld – the CAE says its allowance is taxed « comme un salaire » – ask the tax office before filing. No official text on withholding from a self-employed person's benefit was found; the two ACD circulars on arts 11 n° 1a and 95a were repealed in 2022 without replacement. [C · S3 for the category; S98; O for the practice]
+- Who can settle: ACD; the CAE and the CNS for what they withhold.
+- Status: open
+
 ## Settled
 
 | Was | Settled | Where the rule lives now |

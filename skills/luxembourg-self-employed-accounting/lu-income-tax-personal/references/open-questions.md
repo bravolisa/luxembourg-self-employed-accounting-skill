@@ -237,6 +237,83 @@ Answer an open point by saying it is not settled, giving the working answer with
 - Who can settle: ACD.
 - Status: open
 
+## PIT-O-43 · Russia: does Luxembourg still apply the whole 1993 convention?
+- Question: Russia suspended articles 5–22, 24, 28 and 29 of the convention in 2023. Does the ACD still apply the whole convention, article 23 included, when it assesses a resident with income from Russia?
+- Why it matters: It decides whether a resident's Russian rent, pension or pay for work done in Russia stays exempt (it only raises the rate) or is taxed in Luxembourg.
+- Working answer: Yes – prepare the return as before the suspension. Luxembourg has published no suspension or denunciation; the ACD's list of conventions (updated 23/07/2026) shows the convention as applicable, with no remark; article 31 keeps it in force until a state denounces it. No statement of the ACD or the Minister was found either way, and how tax offices treat single cases is not known. [I · S207, S209, S210, S214] Rule: income-from-russia.md.
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-44 · Russian tax beyond the convention when Russia refuses a refund
+- Question: Russia taxes income that the convention leaves to Luxembourg alone, or charges more than the convention's 15%, and does not refund it. May the resident deduct that Russian tax from the income (art. 13 LIR)?
+- Why it matters: Without a deduction the excess is a full second tax – on royalties, gains on shares, interest on listed bonds, and dividends above 15%.
+- Working answer: Do not count on the deduction. Art. 13(1) LIR lets a resident deduct foreign personal taxes on income taxable in Luxembourg, but the ACD's circular L.I.R. n° 115/8 limits credit and deduction to the tax the convention allows where no refund was asked for in the other state, and is silent on a refund that was asked for and refused. For pay for days worked in Luxembourg there is no deduction in any case (art. 13(1) with art. 156 n° 4 a)). [C · S2, S82 art. 13; S105 for the texts; I for the refused refund] Rule: income-from-russia.md.
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-45 · Interest from Russia: exempt with progression, or taxed?
+- Question: Since 2022 Russia may tax interest up to 15% (article 11(2)), but article 23(1)(b) gives the credit only for articles 10 and 21. Is such interest exempt in Luxembourg with progression (article 23(1)(a)), or taxed?
+- Why it matters: Interest on a deposit with a Russian bank is either left out of the Luxembourg tax base or taxed at the household's rate.
+- Working answer: By the letter it is exempt with progression: the avenant of 6 November 2020 changed articles 10 and 11 and left article 23 as it was. No ACD text confirms this, and the ACD may read the gap as an oversight. Declare the interest in any case and say in a note which treatment is claimed. [I · S207, S208] Rule: income-from-russia.md.
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-46 · Non-residents living in Romania or another country outside the three-country guide
+- Question: For a non-resident who lives in Romania, or in another country the cross-border guide does not cover, and asks for assimilation: which document does the ACD accept as proof of the year's foreign income, and how is the Luxembourg tax relieved at home?
+- Why it matters: Art. 157ter(4) asks for proof of the foreign income; without a document the office accepts, the joint rate can be refused. The home country's side decides whether the same salary is taxed twice.
+- Working answer: What the Luxembourg–Romania convention says is confirmed. An ordinary salary is taxed where the work is done, with the usual three-condition exception, counted over 183 days « au cours de l'année fiscale considérée » (art. 16(1)–(2)). Romania gives its residents a credit for the Luxembourg income tax, limited to the Romanian tax on that income; Luxembourg exempts with progression for its own residents (art. 25, as replaced from 1 January 2024). [C · S219] The assimilation rules do not depend on the country: cross-border-income.md. [C · S82, S138] Not established: which certificate the ACD accepts for income from Romania (the law says only « documents probants »), whether a translation is needed, and how the Romanian credit works in practice. Until settled: send the foreign tax authority's yearly income certificate or assessment together with the payslips. [I] For any other country, read its convention first; do not copy the French, German or Belgian rules. [O]
+- Who can settle: ACD (the proof it accepts); Research (the convention of each further country); a tax adviser in the country of residence for the return there.
+- Status: open
+
+## PIT-O-47 · Crews of ships and aircraft in international traffic
+- Question: Is the salary of a non-resident who works aboard a ship in international traffic operated by a Luxembourg enterprise Luxembourg income, taxable in Luxembourg in full, and under which rules?
+- Why it matters: It decides whether Luxembourg taxes the whole salary, whether the 90% test for assimilation is met, and what the home country has to relieve.
+- Working answer: none – say it is open. [O] Confirmed so far: a non-resident's salary is Luxembourg income when the work is done in Luxembourg, or when it is « mise en valeur » in Luxembourg – with an exception for the employee of a transport enterprise who proves paying a corresponding tax abroad on that income (art. 156 n° 4 LIR). [C · S82] Conventions have their own rule for crews. Under the convention with Romania, pay for work aboard a ship, aircraft, rail or road vehicle in international traffic « sont imposables dans l'État contractant où le siège de direction effective de l'entreprise est situé » (art. 16(3); « trafic international » is defined in art. 3(1)(g)): that country may tax, and the article does not say « only ». [C · S219] Not read: any special Luxembourg rules for seafarers, the conventions with other countries, and how the ACD applies art. 156 to work at sea. Do not apply the ordinary workday rules of cross-border-income.md to a crew member.
+- Who can settle: Research (Luxembourg's rules for seafarers and the convention of the country concerned); ACD.
+- Status: open
+
+## PIT-O-48 · Exchange rate for a private person's foreign income: what the law leaves open
+- Question: The law converts receipts in a foreign currency at the average rate of the day they are made available (art. 104(2) LIR). Three things are left: which published rate is that « cours moyen du jour »; at which rate a purchase price or another expense in a foreign currency is converted; and whether the tax office accepts a yearly average for many small receipts (a monthly salary, dividends, interest).
+- Why it matters: The converted amount enters the taxable income, the base that sets the rate for exempt foreign income and for assimilated non-residents, and a gain on securities bought and sold in another currency.
+- Working answer: Receipts: the day's rate, by the law. [C · S82 art. 104(2)] The source of the rate: the European Central Bank's euro reference rate of that day. [I · S222] A purchase price: the rate of the day of the purchase, as the ACD says for virtual currencies. [I · S222] A yearly average has no basis in the law; the ACD's yearly table (S220) serves companies' balance sheets. Used for a salary paid in equal monthly amounts, it is a simplification to state in a note, not the rule. [I]
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-49 · The €500 speculation threshold for spouses taxed jointly
+- Question: For spouses or partners taxed jointly, is the year's speculation result measured against €500 once for the household, with the two spouses' gains and losses added together, or separately for each?
+- Why it matters: A couple with €400 of gains each is taxed on €800 or on nothing; a gain of one and a loss of the other give a taxable amount or none.
+- Working answer: Not settled. Art. 99bis(2) names neither the taxpayer nor the household, and unlike art. 130(4) it doubles nothing for jointly taxed spouses. When both readings give the same result, use it; when they differ, say so in the annex and ask the tax office. The Form 100 tools stop in that case. [O · S82 arts 99bis(2), 130(4)]
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-50 · Which shares are sold when one security was bought in several lots
+- Question: When part of a holding built in several purchases is sold, which shares are deemed sold – the lot the broker's records name, the weighted average, or another order – and how are the six months counted when the price is averaged?
+- Why it matters: It decides both whether a sale is within six months and the size of the gain. Foreign brokers report first-in-first-out by default.
+- Working answer: Use the lot the broker's report names for each sale. Where the units cannot be identified, the weighted average cost – the ACD says so for substantial shareholdings and, for virtual currencies, excludes first-in-first-out and last-in-first-out by name. Each lot keeps its own purchase date. No law article or circular states a rule for ordinary shares. [I · S222, S225, S223 point 12.1]
+- Who can settle: ACD.
+- Status: open
+
+## PIT-O-51 · Options, other derivatives and foreign-currency balances under art. 99bis
+- Question: Are a premium received for writing an option, an option that expires without exercise, a cash settlement and a foreign-currency balance changed back within six months « réalisations » under art. 99bis, and from which dates do the six months run?
+- Why it matters: Active traders at foreign brokers; nothing in force covers it. The ACD's circular on employees' stock options, which treated options as movable assets within art. 99bis, was repealed from tax year 2021.
+- Working answer: None – say it is open. Describe the positions in the annex and say which reading the figures use; an active options trader needs an adviser. [O · S231]
+- Who can settle: ACD; an adviser for the case.
+- Status: open
+
+## PIT-O-52 · Counting the six months of art. 99bis: which dates, and the last day
+- Question: Do the six months run from trade date to trade date or from settlement to settlement, and is a sale on the same day of the month six months later still inside?
+- Why it matters: One day decides between full tax and none, and at year-end the same choice fixes the tax year.
+- Working answer: Trade dates, by analogy with property, where the ACD counts from the binding contract. The same day six months later is still inside: the interval « ne dépasse pas » six months, and the civil-law rule for periods in months ends them on the day with the same date. [I · S82 art. 99bis(1); S223 point 12.1; S204 § 82; S230]
+- Who can settle: ACD; a judgment would be better.
+- Status: open
+
+## PIT-O-53 · Costs of a securities account beyond the purchase and sale fees
+- Question: Do custody fees, interest on a margin loan and currency-conversion fees count as « frais d'obtention » of a speculation gain?
+- Why it matters: The size of the gain and the €500 test.
+- Working answer: Only the costs tied directly to the purchase and to the sale. The ACD's circular calls « frais d'obtention » a wider notion than selling costs and gives loan interest on a building as its example, but says nothing on securities. [I · S223 points 9.5 and following]
+- Who can settle: ACD.
+- Status: open
+
 ## Settled
 
 | Was | Settled | Where the rule lives now |

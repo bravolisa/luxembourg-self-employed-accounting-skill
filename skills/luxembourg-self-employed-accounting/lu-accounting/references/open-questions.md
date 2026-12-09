@@ -19,7 +19,7 @@ Answer an open point by saying it is not settled, giving the working answer with
 ## ACC-O-06 · One PDF or several for MyGuichet
 - Question: Should several reports be combined into one PDF?
 - Why it matters: Uploading the return.
-- Working answer: MyGuichet lists the attachments it needs from your answers; PDF only. [C · S24] Every attached file takes an attachment type from a list, and « Compte de profits et pertes » is a type of its own – so the profit and loss account goes in as its own PDF. [C · lu-income-tax-personal S196 for the 2024 procedure; I for 2025] Whether the list also has a type « Bilan » is not visible in the published screenshots: one clearly named file per report remains the safe choice. [I] The founders can read the type list off any 2025 procedure in their own MyGuichet space.
+- Working answer: MyGuichet lists the attachments it needs from your answers; PDF only. [C · S24] Every attached file takes an attachment type from a list, and « Compte de profits et pertes » is a type of its own – so the profit and loss account goes in as its own PDF. [C · lu-income-tax-personal S196 for the 2024 procedure; I for 2025] The published screenshots do not show a type « Bilan », but a real 2025 procedure listed « Balance sheet », « Profit and loss account », « Balance sheet and profit and loss account » and « Tax balance sheet » as separate types: one file or two both have a type. [P · lu-income-tax-personal S221] One clearly named file per report remains the safe choice. [I] The founders can read the type list off any 2025 procedure in their own MyGuichet space.
 - Who can settle: ACD / MyGuichet help.
 - Status: open
 

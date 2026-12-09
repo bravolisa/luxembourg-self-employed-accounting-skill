@@ -21,7 +21,8 @@ declaration, CRLF line ends, UTF-8 without BOM and the ACD example's root elemen
 
 MyGuichet then shows the procedure for checking; it does not compute the commuting deduction (give
 each salary's share in "travel") and applies its own ceilings. Compare its taxable income with the
-indicative check this script prints. Not covered yet (the script stops if they are given): rental income, pensions, capital income, incoming donation carries, unsupported extraordinary charges.
+indicative check this script prints. Not covered yet (the script stops if they are given): rental income, pensions, capital income, incoming donation carries, unsupported extraordinary charges – and any key the tools do not know.
+Sales of securities within six months (2025): forms/2025/form100-securities.md.
 Supported 2025 family/deduction/CIM subsets: form100-family.md and forms/2025/form100-deductions.md.
 
 Needs: scripts/requirements.txt (the tools environment: references/forms/2025/form100-tools.md « Setup »)
@@ -251,8 +252,9 @@ def build(h, schema):
     if h.get("own_home"):
         m.add("HAB_PRO_INT_DEB", True)
         m.add("LOC_INT_DEB", True)
-    m.add("AUT_REV_BEN_QST", bool(bus))
-    if bus:
+    sold = hh.securities.declared(h, hh.figures(year))  # sales of securities within six months, when taxable
+    m.add("AUT_REV_BEN_QST", bool(bus) or bool(sold))
+    if bus or sold:
         com, lib = owners(bus, kind="commercial"), owners(bus, kind="liberal")
         m.add("BEN_COM", bool(com))
         if com:
@@ -267,7 +269,7 @@ def build(h, schema):
                          ("BEN_PLI_JET_CONJ", False), ("BEN_PLI_TAN_CONJ", False)):
                 m.add(k, v)
         m.add("REV_CAP_MOB", False)
-        m.add("REV_NET_DIV", False)
+        hh.securities.add_menu(m, h, hh.figures(year))
 
     data = {}
     for who in ("taxpayer", "spouse"):
@@ -275,7 +277,7 @@ def build(h, schema):
             continue
         mine_b = [b for b in bus if b["owner"] == who]
         mine_s = [s for s in sal if s["owner"] == who]
-        if who == "spouse" and not (mine_b or mine_s):
+        if who == "spouse" and not (mine_b or mine_s or (sold and hh.securities.rows(h, who))):
             continue
         tag = "DonneesImpositionContribuable" if who == "taxpayer" else "DonneesImpositionConjoint"
         node = d.add(tag, **{("G3000_ID_PERSONNE" if who == "taxpayer" else "G3140_ID_PERSONNE"): PERSON_ID[who]})
@@ -293,6 +295,7 @@ def build(h, schema):
                 fo.add("SAL_FO_REV_IMP", actual)
 
     hh.family.add_home(data["taxpayer"], h, hh.figures(year))
+    hh.securities.add_xml(data, h, hh.figures(year))
 
     # special expenses
     ins, hsv, ppv = h.get("insurance", []), h.get("home_savings", []), h.get("pension_plans", [])
@@ -316,6 +319,11 @@ def build(h, schema):
             p.add("PAC_NOM_ENT_ASS", i["insurer"])
             p.add("PAC_RIS_ASS", i["risk"])
             p.add(f"PAC_MNT_PRI_{SIDE[i['paid_by']]}", i["amount"])
+            # a life insurance's dates: required and checked in form100_household.validate (MyGuichet asks for them)
+            if i["risk"] != "PU":
+                for key, field in (("contract_start", "PAC_DAT_DEB_CON"), ("contract_end", "PAC_DAT_FIN_CON")):
+                    if i.get(key):
+                        p.add(field, hh.family.iso(i[key], "insurance " + key).isoformat())
             hh.deductions.add_premium_xml(p, i)
     if ppv:
         pv = ds.add("DepSpePrimePrevVieillesse")
@@ -514,7 +522,7 @@ def main():
         h = {k: v for k, v in h.items() if k not in ("businesses", "salaries", "insurance", "home_savings",
                                                       "pension_plans", "ccss_self_employed", "children", "childcare", "own_home",
                                                       "consumer_loans", "donations", "salary_costs", "occupational_pension",
-                                                      "voluntary_contributions", "medical_expenses", "medical_review", "single_parent_credit")}
+                                                      "voluntary_contributions", "medical_expenses", "medical_review", "single_parent_credit", "securities_sales")}
         h["procedure_name"] = "TEST import - identity only (delete after the test)"
     schema = Schema(a.xsd)
     write(build(h, schema), schema, a.out, int(h["tax_year"]))
@@ -527,6 +535,8 @@ def main():
                 print(f"  {k}: " + "; ".join(f"{name}={amount}" for name, amount in v.items()))
             else:
                 print(f"  {k}: {v:,.2f}")
+    if hh.securities.rows(h) and not hh.securities.declared(h, hh.figures(int(h["tax_year"]))):
+        print("note: securities_sales – the year's result is below the threshold (or a loss): not taxable, so nothing was written for it")
     if h.get("salaries") and not any(s.get("travel") for s in h["salaries"]):
         print("note: no travel expenses given – MyGuichet will not compute a commuting deduction itself")
 

@@ -270,6 +270,7 @@
     "source": "lu-social-security/references/figures/2025.md",
     "match": "**€32,181.08**"
    },
+   "speculation_gain_threshold": {"value": 500, "source": "lu-income-tax-personal/references/figures/2025.md", "match": "Strictly below €500 exempt"},
    "childcare_monthly_cap": {
     "value": 450,
     "source": "lu-income-tax-personal/references/figures/2025.md",

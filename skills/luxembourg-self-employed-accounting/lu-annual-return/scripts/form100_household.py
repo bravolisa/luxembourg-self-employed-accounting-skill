@@ -8,7 +8,9 @@ One household file (format: references/forms/2025/form100-tools.md) feeds
 - make_receipts_annex.py    – the « Détail des recettes » annex (via receipts_breakdown),
 so the three cannot drift apart. Figures (ceilings, flat amounts) come from figures().
 2025 children, childcare and own-home interest: form100_family.py and form100-family.md.
-Not covered yet (load() stops): rental, pensions, capital income, incoming donation carryforwards, other extraordinary charges.
+2025 sales of securities within six months (speculation gains): form100_securities.py and form100-securities.md.
+Not covered yet (load() stops): rental, pensions, capital income, incoming donation carryforwards, other extraordinary charges,
+and any key the tools do not know.
 """
 import form100_events as events
 import form100_family as family
@@ -17,15 +19,36 @@ import form100_single_parent as single_parent
 import form100_employment_deductions as employment
 import form100_medical as medical
 import form100_salary_details as salary_details
+import form100_securities as securities
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 NOT_COVERED = ("rental", "pensions", "capital_income", "extraordinary_charges")
 SIDES = ("taxpayer", "spouse")
+# Every top-level key a script reads. validate() stops on any other key: a key the tools do not
+# know was once left out without a word, and the indicative check still « matched ».
+KNOWN_KEYS = frozenset((
+    "tax_year", "file_number", "tax_office", "tax_office_address", "space", "procedure_name", "consent", "eligibility",
+    "filed_by", "agent", "signature", "signature_place", "taxpayer", "spouse", "address", "spouse_address",
+    "status_review", "partnership", "joint_taxation_option", "individual_taxation", "resident_full_year",
+    "tax_liability_months", "businesses", "ccss_self_employed", "salaries", "salary_costs", "salary_balance",
+    "commuting_review", "special_payment_review", "employer_interest_support", "termination_payment",
+    "occupational_pension", "voluntary_contributions", "pension_plans", "insurance", "home_savings",
+    "consumer_loans", "donations", "donation_carryforward", "donation_review", "medical_expenses", "medical_review",
+    "children", "childcare", "child_tax_bonus", "own_home", "single_parent_credit", "securities_sales",
+    "dac6", "dac6_spouse", "advances_paid", "extra_professional_amount")) | frozenset(NOT_COVERED)
+# Income the tools cannot carry, under the names people try first: say so instead of « unknown key ».
+# Keys that belong inside a person (taxpayer / spouse), not at the top of the file.
+PERSON_KEYS = ("status_changes", "separation", "earlier_addresses", "status", "status_since", "phone", "email")
+NOT_COVERED_HINTS = {
+    "dividends": "capital income", "interest_income": "capital income", "rental_income": "rental income",
+    "pension": "a pension", "misc_income": "miscellaneous income", "other_income": "miscellaneous income",
+    "speculation_gains": "a speculation gain – use 'securities_sales' for securities (form100-tools.md); other assets are not covered",
+    "property_sale": "a property sale", "crypto_sales": "a sale of crypto-assets"}
 
 # Captions for the PDF where the household gives only a code
 RISK_LABELS = {"SC": "Suivant certificat", "PU": "Prime unique (assurance temporaire au décès)", "AV": "Assurance vie",
@@ -76,6 +99,14 @@ def load(path):
 def validate(h):
     for k in NOT_COVERED:
         need(not h.get(k), f"'{k}' is not covered by the Form 100 tools yet: leave it out and enter it in MyGuichet")
+    for k in h:
+        if k.startswith("_"):  # a note for the reader, e.g. "_about"
+            continue
+        need(k not in NOT_COVERED_HINTS, f"'{k}': {NOT_COVERED_HINTS.get(k)} is not covered by the Form 100 tools under this key. "
+             "Nothing was written: an income left out would make every check here wrong")
+        need(k not in PERSON_KEYS, f"'{k}' belongs inside 'taxpayer' or 'spouse', not at the top of the household file")
+        need(k in KNOWN_KEYS, f"'{k}' is not a key the Form 100 tools know (form100-tools.md lists them). Nothing was written: "
+             "correct the name, or leave the item out and enter it in MyGuichet – then the indicative check no longer covers it")
     need(int(h.get("tax_year", 0)) >= 2025, "tax_year missing")
     for side in SIDES:
         p = h.get(side)
@@ -94,6 +125,7 @@ def validate(h):
         if b.get("receipts_breakdown"):
             total = receipts_breakdown(h, b)["total"]
             need(total == D(b["receipts"]), f"receipts_breakdown adds up to {total}, receipts are {b['receipts']}")
+            receipts_list(h, b)
     for s in h.get("salaries", []):
         need(s.get("owner") in SIDES and (s.get("workplaces") or salary_details.replacement(s)), "each salary needs an owner and its workplace commune(s)")
 
@@ -102,11 +134,13 @@ def validate(h):
     salary_details.validate(h)
     employment.validate(h)
     deductions.validate(h)
+    _check_life_insurance(h)
     _check_single_premium(h)
     _check_salary_inputs(h)
     family.validate(h)
     single_parent.validate(h)
     medical.validate(h)
+    securities.validate(h, figures(int(h["tax_year"])) if h.get("securities_sales") else None)
 
 def _check_special_payments(h):
     def review(record):
@@ -202,6 +236,20 @@ def age_on_1_jan(national_id, year):
     return year - born.year - (0 if (born.month, born.day) == (1, 1) else 1)
 
 
+def _check_life_insurance(h):
+    """Risk AV – a contract with benefits in case of life – is deductible only from an effective duration of ten
+    years (art. 111(4) L.I.R.); MyGuichet asks for the contract's dates. contract_end is the last day of cover."""
+    for i in h.get("insurance", []):
+        dates = {k: family.iso(i[k], "insurance " + k) for k in ("contract_start", "contract_end") if i.get(k)}
+        if i.get("risk") != "AV":
+            continue
+        need(len(dates) == 2, "insurance risk AV (life insurance): give contract_start and contract_end (the last day of cover) – "
+             "the ten-year condition cannot be checked without them, and MyGuichet asks for both; a cover of the death risk alone is risk AD")
+        need(dates["contract_end"] + timedelta(days=1) >= securities.years_after(dates["contract_start"], 10),
+             "insurance risk AV: the contract runs for less than ten years – premiums of a contract with benefits in case of life are "
+             "deductible only from ten years (art. 111(4) L.I.R.); take the line out, or use risk AD for a cover of the death risk alone")
+
+
 def _check_single_premium(h):
     deductions.validate_premiums(h)
 
@@ -266,18 +314,19 @@ def indicative_check(h):
     travel = sum((D(s.get("travel", 0)) for s in sal), D(0))
     salary_net = gross - sum((salary_costs(h, side) for side in salaried), D(0)) - travel - sum((salary_details.exemptions(s) for s in sal), D(0))
     business = sum((profit(b) for b in h.get("businesses", [])), D(0))
+    gains = securities.taxable(h, f)  # speculation gains, taxable in full once the year's threshold is reached
     special = allowed(h)["covered"] + allowed(h)["occupational_pension"] + sum((contributions(h, s) for s in SIDES), D(0))
-    net_income = business + salary_net - family.home_allowed(h, f)["allowed"]
+    net_income = business + salary_net + gains - family.home_allowed(h, f)["allowed"]
     gift = deductions.donations(h, net_income, f) if h.get("donations") else {"allowed": D(0)}
     need(not h.get("donations") or gift["allowed"] <= net_income - special,
          "donations: insufficient income after earlier special expenses; ordering/carry treatment requires review")
     special += gift["allowed"]
-    taxable = business + salary_net - special - family.home_allowed(h, f)["allowed"]
+    taxable = business + salary_net + gains - special - family.home_allowed(h, f)["allowed"]
     medical_result = medical.calculation(h, taxable, f)
-    return {"medical abatement": medical_result['allowed'], "medical calculation": medical_result, "total net income": net_income, "donations": gift["allowed"], "business profit": business, "net salaries": salary_net, "special expenses": special,
+    return {"medical abatement": medical_result['allowed'], "medical calculation": medical_result, "total net income": net_income, "donations": gift["allowed"], "business profit": business, "net salaries": salary_net, "speculation gains": gains, "special expenses": special,
             "own-home interest": family.home_allowed(h, f)["allowed"],
             "childcare abatement": family.childcare_allowed(h, f),
-            "taxable income": business + salary_net - special - family.home_allowed(h, f)["allowed"]}
+            "taxable income": taxable}
 
 
 def receipts_breakdown(h, b):
@@ -301,6 +350,46 @@ def receipts_breakdown(h, b):
     for o in rb.get("other", []):
         lines.append(("other", o["label"], D(o["amount"])))
     return {"lines": lines, "total": sum((x[2] for x in lines), D(0))}
+
+
+def receipts_list(h, b):
+    """The optional list of money received from customers, by the date it came in (cash method).
+
+    Rows of receipts_breakdown["received"]: date (the day the money arrived, in the tax year), amount (VAT
+    included; negative for money paid back to a customer), customer, and optionally invoice, invoice_date,
+    country, vat. Their total must equal the breakdown's customers line.
+    """
+    rb = b.get("receipts_breakdown") or {}
+    rows = rb.get("received")
+    if rows is None:
+        return []
+    need(isinstance(rows, list) and rows, "receipts_breakdown.received: give the rows, or leave the key out")
+    year, out = int(h["tax_year"]), []
+    for i, r in enumerate(rows, 1):
+        label = f"receipts_breakdown.received row {i}"
+        need(isinstance(r.get("customer"), str) and r["customer"].strip(), f"{label}: customer missing")
+        try:
+            when = date.fromisoformat(r.get("date"))
+            invoiced = date.fromisoformat(r["invoice_date"]) if r.get("invoice_date") else None
+        except (TypeError, ValueError):
+            stop(f"{label}: date and invoice_date are ISO dates YYYY-MM-DD")
+        need(when.year == year, f"{label}: {when} is not in {year} – on the receipts-and-expenses method a payment counts in the year it arrives, whatever the invoice date")
+        amounts = {}
+        for key in ("amount", "vat"):
+            if key == "vat" and r.get("vat") is None:
+                continue
+            try:
+                amounts[key] = D(r.get(key))
+                ok = amounts[key].is_finite() and amounts[key] == amounts[key].quantize(D("0.01"))
+            except Exception:
+                ok = False
+            need(ok, f"{label}: {key} is an amount with at most two decimals")
+        out.append({"date": when, "invoice": str(r.get("invoice") or ""), "invoice_date": invoiced, "customer": r["customer"].strip(),
+                    "country": str(r.get("country") or ""), "amount": amounts["amount"], "vat": amounts.get("vat")})
+    listed = sum((r["amount"] for r in out), D(0))
+    customers = D(rb.get("customers", b["receipts"]))
+    need(listed == customers, f"receipts_breakdown.received adds up to {listed}, the customers line is {customers}")
+    return sorted(out, key=lambda r: (r["date"], r["invoice"]))
 
 
 # ---------------------------------------------------------------- Form 100 PDF (tax year 2025)
@@ -435,6 +524,7 @@ def to_pdf_values(h):
     v.update(employment.pdf_values(h, f))
     v.update(medical.pdf_values(h))
     v.update(salary_details.pdf_values(h))
+    v.update(securities.pdf_values(h, f))
     if h.get('single_parent_credit'):
         check = indicative_check(h)
         v.update(single_parent.pdf_values(h, check['taxable income'] - check['childcare abatement'] - check['medical abatement'], f))

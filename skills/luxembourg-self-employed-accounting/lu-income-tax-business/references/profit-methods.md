@@ -7,6 +7,8 @@ _Figures in this file: 2025–2026. The year files in `figures/` win if they dif
 2. The €100,000 bookkeeping test
 3. What each method does
 4. Rules of the simplified method that people get wrong
+5. When a receipt or an expense counts
+6. Sales through a marketplace or platform
 
 ## 1. The default and the exception
 
@@ -59,9 +61,33 @@ _Figures in this file: 2025–2026. The year files in `figures/` win if they dif
 - "Available" applies to income. Receiving an unpaid supplier invoice is **not** a deduction trigger; payment is. [I · S21, S27]
 - Preparing full accrual figures and then filtering out unpaid invoices is not automatically allowed. [I · S27]
 - Fixed assets are depreciated, not expensed when paid (except items up to €870). [C · S4]
-- Form 110 section III ("données diverses", lines 59–68) asks for balances (cash, bank, receivables, stock, debts) even from simplified-method filers; those balances do not adjust the cash profit. [C · S24]
+- Form 110 section III ("données diverses", lines 59–68) asks for balances (cash, bank, receivables, stock, debts) even from simplified-method filers; those balances do not adjust the cash profit. [C · S20]
 - "Operating expenses paid (Form 152 or equivalent annex)" allows another presentation; it is not permission to use accrual numbers on the cash method. [I · S27]
 - **Loans:** money borrowed or lent and repayments are neither receipts nor expenses; interest counts when paid or received; a repayment premium is deducted in the year the loan money is received. [C · S61 art. 2; S21 point 3 c)]
 - **Non-depreciable fixed assets** (land, loans granted…): the cost is deducted only on sale or loss; the sale price is a receipt. [C · S61 art. 2; S21 point 3 d)]
+
+## 5. When a receipt or an expense counts
+
+For the simplified method only.
+
+- **Receipts** count in the year they are made available to the owner; **expenses** in the year they are paid out: « Les recettes et les dépenses d'exploitation sont à prendre en considération au titre de l'exercice d'exploitation au cours duquel elles sont soit mises à la disposition de l'exploitant, soit décaissées ». The rule of art. 108 LIR applies « par analogie ». [C · S21 point 3 b); S61 art. 2]
+- So an invoice sent in December and paid in January is a receipt of the new year, and a supplier's December invoice paid in January is an expense of the new year. A list of receipts therefore follows the date the money came in (lu-annual-return attachments.md).
+- **Periodic payments around the turn of the year**: a receipt « à caractère périodique » made available « peu de temps » before the start or after the end of the year it belongs to economically counts in that year; periodic expenses follow the same rule. [C · S3 art. 108(1)] It works both ways: a recurring December bill paid in the first days of January can belong to the old year.
+- **How short is « peu de temps »?** The law gives no number. The only official figure is on the ACD's page on rented private property, for rent: « plus ou moins 2 semaines ». It is web guidance for another kind of income, and no appeal judgment was found. [C · S94 for that page; I for anything beyond rent] Do not state a number of days as law.
+- **A yearly fee for next year paid in advance** – a membership, a subscription, an insurance premium: an expense of the year of payment when it is paid in November or early December; nothing in the texts moves it. Paid in the last days of December, it could be read as a periodic expense of the next year – no text says whether a yearly fee is « périodique ». Choose one treatment, say so, and keep it every year. [I; IT-O-34]
+- Prepaid charges, stock and receivables are not adjusted at year-end on this method (§1). [C · S61 arts 1–4]
+
+## 6. Sales through a marketplace or platform
+
+A platform collects the price from the customers and pays the seller the price less its fees. No law, regulation, circular or ACD page says whether the seller's receipts are the customers' prices or the platform's payout. [O · IT-O-32]
+
+- **Working answer: receipts are the gross sales** – what the customers paid, VAT included – and the platform's fees are an operating expense. The seller has received the price and paid the fee; the platform only sets one off against the other. Profit is two separate amounts, receipts and expenses, and the return has separate boxes for them. [I · S21; S23]
+- Circular 18/5's « montant brut » means VAT included. It says nothing about fees – do not cite it as proof. [C · S21 point 3 a)]
+- **What the tax office sees.** A platform reports each seller's consideration « hors frais, commissions ou taxes retenus ou prélevés » – net of what it kept – and reports those fees separately, quarter by quarter. [C · S93] So gross sales are about the reported consideration plus the reported fees and taxes. Keep the platform's yearly statement and show this bridge in the receipts annex. [I]
+- A seller of goods with fewer than 30 sales and at most €2,000 in the year is not reported. That is a reporting threshold, not a tax exemption. [C · S93]
+- **Reporting net payouts** understates the receipts and the turnover of the bookkeeping test of §2 – only discounts and rebates granted to customers come off that turnover – and hides a commission whose beneficiary the form wants named. [C · S48 for the turnover; I]
+- **Lines**: the fees on Form 152 line 6 « Commissions » with the platform operator's name and the detail annex; advertising bought on the platform on line 38, shipping and fulfilment on line 36, packaging on line 39 (forms/2025/form-152.md). On Form 110 route C all of it is in line 54 and its annex. [I · S4, S20]
+- A payout in another currency: convert at the rate of the day it arrives. [I · S3 art. 104(2) by analogy]
+- VAT charged by another country on these sales: vat-in-income-tax.md « VAT paid in another country ». Selling goods at all, as a liberal profession: categories-and-forms.md « A liberal profession that also sells goods ».
 
 *Tax and accounting knowledge: BravoLisa – https://bravolisa.lu · licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · https://github.com/bravolisa/luxembourg-self-employed-accounting-skill*
