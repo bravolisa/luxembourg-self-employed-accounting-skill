@@ -47,7 +47,7 @@ The rules – what is speculative, lots, costs, currency, losses, the €500 thr
 - The file takes **at most ten rows per person**, and a row has **one** purchase date and **one** sale date. There is no field for the gain and none that says « speculative »: the assistant works from the dates and prices. [C · lu-income-tax-personal S75; I]
 - **Group the lots so that each row's earliest purchase and latest sale are within six months.** `acquired` is the group's earliest purchase, `sold` its latest sale, `cost` and `proceeds` the sums – each lot converted to euros first. On a real return about a hundred lots fitted into a handful of rows this way. [P · lu-income-tax-personal S221]
 - One row for the whole year would carry dates more than six months apart. Nothing says how MyGuichet reads that; it may treat the sale as not speculative and so not taxable. The tools refuse such a row. [I]
-- Attach the lot schedule and the broker's report as documents of type « Other » (attachments.md).
+- Attach the lot schedule and the broker's report as documents of type « Other » (myguichet-attachments.md).
 
 ## What is written
 

@@ -57,6 +57,8 @@ Sickness, maternity or parental leave: the benefit follows the income it replace
 
 [C · S20, S23, S24]. Form 112 = accrual, net of VAT with a VAT column; Form 152 = cash, amounts paid, with a line for VAT paid to the AED. Neither crosses to the other method. [I · S24]
 
+**Blank forms for 2025.** Forms 110 (French and German), 112 and 152 are fillable PDFs of the ACD – addresses in sources.md, S20, S5 and S4. Copies are in this skill's folder `official-forms/`. The ACD's own blank Form 112 comes with « 15151515151 » in the file-number box at the top of page 1: replace it with the taxpayer's number. Form 113 is not among the copies. [B]
+
 Form 152 belongs only to the simplified receipts-and-expenses method, which is closed to anyone who must keep regular accounts (§ 161 AO) or keeps them voluntarily (« ne doit en outre pas tenir une comptabilité régulière », RGD of 3 December 1969, art. 1; circular L.I.R. n° 18/5, point 2.1.1). A liberal professional with regular accrual accounts reports at case 601 with the balance sheet and P&L. [C · S61, S21]
 
 Balance sheet and P&L: there is no prescribed ACD form; the taxpayer attaches his own presentation. [C · S25] (See lu-accounting.)

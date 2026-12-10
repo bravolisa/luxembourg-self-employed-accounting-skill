@@ -17,6 +17,8 @@ Notes:
 - The mapping of MyGuichet's two broad choices to Form 110 route B (accrual without regular accounts) is not established. [O]
 - Upload format: PDF, under 7 MB per file. [P · observed]
 
+A joint household with two salaries and two liberal professions got six mandatory slots – a remuneration certificate, the Form 152 annex and the CCSS certificate, once per spouse. [P · observed December 2026] The slots, the attachment type of every other document, the order Guichet's tutorials give for signing, attaching and sending, and the second signatory's eSpace identifier: [myguichet-attachments.md](myguichet-attachments.md).
+
 ## Using the electronic assistant (ACD tutorial, October 2025)
 
 From the ACD's English « 123easy » tutorial for the MyGuichet assistant (lu-income-tax-personal, sources S61).
