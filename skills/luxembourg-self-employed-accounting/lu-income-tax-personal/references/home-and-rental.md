@@ -23,7 +23,7 @@ How the home office of a self-employed person shares the mortgage interest is a 
 
 ## Letting a private flat or house
 
-- Net rental income = rents received − costs of earning income, declared on Form **190/210** with Form 100 – one form, also for a share in co-owned property (with Form 200); a rental loss offsets the year's other income. [C · S14]
+- Net rental income = rents received − costs of earning income, declared on Form **190/210** with Form 100 – one form, also for a share in co-owned property (with Form 200); a rental loss offsets the year's other income. [C · S14] The blank Form 190/210 for 2025 (French and German) and the ACD's two-page annex on depreciation, a guide to section C of the form: sources.md S93. Copies are in this skill's folder `official-forms/`. [B]
 - Deductible without limit (if the tenant does not bear them): loan interest and financing fees, property tax, communal charges, maintenance and repairs, insurance, management, cleaning, depreciation, contributions to the building's works fund. [C · S14]
 - During a vacancy of less than two years, the tax office may accept costs as linked to future rents. [C · S22]
 - **Flat-rate option**: 35% of gross rent, at most €2,700 per building a year, for buildings completed at least 15 years ago; interest, management, property tax and communal charges stay deductible on top. Leaving the flat regime bars a new election for the following 15 years; actual A–D costs cannot also be claimed. [C · S14]

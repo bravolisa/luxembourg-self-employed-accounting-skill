@@ -68,6 +68,8 @@ Two pages. Lines 1–22 have two columns – « Total » and « Quote-part profe
 
 The form does not say; these are BravoLisa's placements, chosen so that the same cost sits on the same line every year. Any caption the tax office can understand is as good. [B]
 
+For the costs the form does name, take the line number from the form of the tax year, never from the category labels of a bookkeeping file. On the 2025 form 33 is a heading without an amount box – work by third parties goes on lines 34 and 35 – postage and transport is line 36 and advertising line 38; a file that books « 35 Postage » or « 37 Advertising » puts them on the wrong line. [C · S4 for the lines; B]
+
 | Cost | Line | Why |
 |---|---|---|
 | Software, cloud and online-tool subscriptions; domain and hosting | 29 « Frais de bureau » – or a blank line « Logiciels et abonnements » when the amount is large | Running costs of the office |
@@ -97,6 +99,6 @@ Read from the form itself. [C · S4]
 - **The computed boxes are hidden.** `T.p1l28c2total` (« à reporter » and « report »), `T.p2l50`, `T.p2l52`, `T.p2l53`, `T.p2l55` and `T.p2l59` carry the « hidden » flag; Acrobat shows them when it computes. A script that writes values must compute these six itself and clear the flag, or the printed form has no totals.
 - **Line 55 multiplies the units box by 99 as it stands.** It takes no 4 units off and applies no ceiling. Enter the counted units – the distance less 4, at most 26 – and cut the result yourself when the deduction would create or increase a loss (car-and-travel.md §3).
 - **Line 17 is added to 18 and 19**: an amount typed in 17 as their total is counted twice.
-- The skill has a filling tool for Form 100 only (lu-annual-return form100-tools.md). Forms 152, 110, 112 and 113 are filled by hand or with a PDF tool of your own.
+- The skill has a filling tool for Form 100 only (lu-annual-return form100-tools.md). Forms 152, 110, 112 and 113 are filled by hand or with a PDF tool of your own. Where the blank forms are: categories-and-forms.md « Blank forms for 2025 ».
 
 *Tax and accounting knowledge: BravoLisa – https://bravolisa.lu · licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · https://github.com/bravolisa/luxembourg-self-employed-accounting-skill*

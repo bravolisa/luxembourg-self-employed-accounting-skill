@@ -61,4 +61,11 @@ Employer-interest and termination exemption mappings remain reviewed manual brid
 - Who can settle: ACD / MyGuichet help.
 - Status: open
 
+## RET-O-08 · MyGuichet attachments: after sending, the remuneration slots, before or after the first signature
+- Question: In the 2025 Form 100 procedure: (a) can a document still be added after the return was sent, and how; (b) does the assistant create one « Annual remuneration certificate » slot per person, or one per salary block or certificate; (c) can the attachments always be added before the first signature, as seen once, or only after it, as Guichet's tutorial shows; (d) must the spouse entered first in the return be the one who fills it in and signs first?
+- Why it matters: A proof that is missing after sending; a benefit certificate that gets no slot of its own is easily forgotten.
+- Working answer: (a) not tried – attach everything before the return goes to the second signatory or is sent; (b) one slot per spouse with a salary was seen on a return with four salary blocks – add the other certificates by hand, as « Annual remuneration certificate »; (c) the tutorial's order is the sure one – first signature, attachments, then the return goes to the spouse; uploading before any signature worked once, and how the signing then went was not recorded; (d) the tutorial calls the person who fills in « contribuable » and wants the second certificate to belong to the person entered as spouse or partner – so let the spouse entered first fill in and sign first. [P · lu-income-tax-personal S235; C · lu-income-tax-personal S233 for the tutorial's order; I for (d)]
+- Who can settle: Guichet.lu Helpdesk; ACD.
+- Status: open
+
 *Tax and accounting knowledge: BravoLisa – https://bravolisa.lu · licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · https://github.com/bravolisa/luxembourg-self-employed-accounting-skill*
