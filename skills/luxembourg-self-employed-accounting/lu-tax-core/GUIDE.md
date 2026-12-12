@@ -31,7 +31,7 @@ Details and defaults: [references/triage.md](references/triage.md).
 | Form 100 beyond the profit: tax class, household, other income, special expenses, abatements, tax credits (incl. the CII for the self-employed), own home, non-residents, advances, the bulletin | lu-income-tax-personal |
 | Whether an activity needs a business permit, qualifications, the fixed place, RCS and RBE of a sole trader | lu-business-permit |
 | Starting an activity step by step (permit → RCS → CCSS → VAT → ACD) | lu-business-start |
-| Subsidies, grants and aids for small businesses; de minimis | lu-subsidies |
+| Subsidies, grants and aids for small businesses; de minimis; aid and State or CNS payments for doctors and dentists | lu-subsidies |
 | Sole trader or company; SARL, SARL-S, ASBL; managers' liability; RCS and RBE of companies | lu-entity-profiles |
 | Taxes of a SARL, SARL-S or ASBL: corporate tax, municipal business tax, net wealth tax, Form 500, dividends, paying the owner-manager | lu-corporate-tax |
 

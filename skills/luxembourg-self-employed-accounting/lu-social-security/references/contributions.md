@@ -18,7 +18,7 @@ Rates and amounts by year and period: figures/2025.md, figures/2026.md. Known ch
 ## Contribution base
 
 - Minimum: the social minimum wage. Maximum: five times it (not for dependency insurance, which has no minimum or maximum). Side-activity floor: one third of it. [C · S10, S11, S6]
-- The amounts follow the minimum wage and can change during a year (1 May 2025, 1 June 2026): take them for the right months from [figures/2025.md](figures/2025.md) and [figures/2026.md](figures/2026.md). Annual amounts are the monthly amounts of each month added up. [I]
+- The amounts follow the minimum wage and can change during a year (1 May 2025, 1 June 2026): take them for the right months from [figures/2025.md](figures/2025.md) and [figures/2026.md](figures/2026.md). Annual amounts are the monthly amounts of each month added up. [I] The next change is a rise of the minimum wage on 1 January 2027, voted but not yet law: [figures/2027.md](figures/2027.md). [O · S70 – watch list W-06]
 
 - **What lowers the base**: only the income itself – for the self-employed the profit, so a business expense lowers both CCSS and income tax. Special expenses (private pension contract, insurance, RCPi contributions) lower income tax only. Below the minimum base a lower profit no longer lowers CCSS, except the dependency contribution. And the pension contribution is not lost money: it builds the person's pension rights. [I · S6, S22; lu-income-tax-personal deduction-review.md]
 

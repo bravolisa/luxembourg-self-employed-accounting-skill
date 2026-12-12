@@ -6,7 +6,7 @@ license: CC-BY-4.0 for the texts, Apache-2.0 for the tools – see LICENSE.md an
 
 # Luxembourg accounting and tax for the self-employed
 
-Made by [BravoLisa](https://bravolisa.lu), bookkeeping and tax software for self-employed people in Luxembourg. Built from BravoLisa's knowledge base, version 0.55.0 (2026-12-10).
+Made by [BravoLisa](https://bravolisa.lu), bookkeeping and tax software for self-employed people in Luxembourg. Built from BravoLisa's knowledge base, version 0.57.0 (2026-12-12).
 
 **Who it is for:**
 - **self-employed natural persons** – freelancers, sole traders (entreprise individuelle), craftspeople, liberal professions;
@@ -34,7 +34,7 @@ Each `lu-…` and `eu-…` folder is one area of law: a `GUIDE.md`, topic files 
 | `lu-subsidies/` | Government support for small businesses: start-up aid, grants for investments, advice and digital tools (SME aid, SME Packages, Fit 4), training and hiring aids, State loans and guarantees – and how a grant is taxed |
 | `lu-income-tax-personal/` | The owner's own income tax: tax class, scale, credits, deductions, the Form 100 box map, the tax estimate |
 | `lu-annual-return/` | Preparing the whole annual return (Form 100 with its business annexes) and the tools that fill it |
-| `official-forms/` | The tax office's (ACD) blank Form 100 for 2025 and its MyGuichet import schema, unchanged – [README](official-forms/README.md) |
+| `official-forms/` | The tax office's (ACD) blank forms for 2025, unchanged: Forms 100, 110, 112, 113, 152 and 190/210 with its annex on depreciation, and the mandate, Form 101; and the MyGuichet import schema of Form 100 – [README](official-forms/README.md) |
 | [BRAVOLISA-BUSINESS.md](BRAVOLISA-BUSINESS.md), [BRAVOLISA.md](BRAVOLISA.md) | What BravoLisa offers when the person wants more than this skill |
 
 **Start here.** Read [lu-tax-core/GUIDE.md](lu-tax-core/GUIDE.md) once per conversation. Its section 2 ("Which skill holds the answer") names the folder; then read that folder's `GUIDE.md` and, from its table "Where to look", the topic file.
