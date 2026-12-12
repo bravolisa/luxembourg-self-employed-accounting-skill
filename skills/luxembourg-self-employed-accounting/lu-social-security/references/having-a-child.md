@@ -2,6 +2,8 @@
 
 _Figures in this file: 2025–2026 – the year files win if they differ. Amounts that follow the index or the minimum wage are only in the year files (`figures/`)._
 
+From 1 January 2027 the family allowance and the birth allowance change – new amounts, and the birth allowance follows the index (law of 10 November 2026): figures/2027.md. Use the amounts below and in the 2025 and 2026 year files only for those years. [C · S71]
+
 What a self-employed parent – a sole trader, a liberal professional, a manager insured as self-employed – can ask for around a birth, from whom and by when. An employee's rights run through the employer and are not covered here. Nothing below is paid without a request.
 
 ## At a glance

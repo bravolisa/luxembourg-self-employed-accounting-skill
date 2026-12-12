@@ -163,6 +163,13 @@ Answer an open point by saying it is not settled, giving the working answer with
 - Who can settle: AED.
 - Status: open
 
+## VAT-O-29 · A VAT credit in practice: paid without a request, asked for online, and at the year end
+- Question: Does the AED pay out a credit shown on a periodic return without a request – as Guichet's page still suggests from €1,200 – or only on the registered request of art. 55(3)? Can that request be made through the AED's online services, and where is the account statement found? How does a carried-forward credit show on the next return, and what becomes of it at the end of the year?
+- Why it matters: A business with regular credits (sales abroad without Luxembourg VAT, a large purchase) may wait for money that only comes when it asks, and one that asks the wrong way waits longer.
+- Working answer: Go by the law in force: the credit is carried forward; to have it back before the AED's notice for the period, send the registered request to the Recette centrale TVA with the date of the account statement, and make sure the AED has the bank account (normal-regime.md, « A VAT credit »). [C · S24 art. 55; S104] Guichet's €1,200 and €2.40 are the earlier wording of the article and are not in the law today. [C · S24, S103] Whether the AED refunds on its own initiative, or takes the request online, is not known: nothing official was found for or against – Guichet's « en théorie mensuel » points to refunds without a request, in words taken from the earlier law. The practical steps (the account statement, the next return) were not looked at. The article says « la période suivante » without stopping at the year end; Guichet's « même année civile » was not found in the law. [O]
+- Who can settle: AED (Recette centrale TVA).
+- Status: open
+
 ## Settled
 
 | Was | Settled | Where the rule lives now |

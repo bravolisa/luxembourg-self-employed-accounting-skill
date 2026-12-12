@@ -21,6 +21,8 @@ Example (2026, Jan–May figures): a side activity earning €800 a month is bil
 
 Example (2026, invented figures): a manager starts on 1 September and earns €2,000 a month – €8,000 for four months, against about €3,695 for those months (⅓ of €2,771.33 × 4): no exemption. Dividing the €8,000 over twelve months would wrongly suggest one. [I · arithmetic on S28 art. 180(2), S9]
 
+Planning 2027: the exemption limit and the side-activity floor rise with the minimum wage on 1 January 2027, if the voted text is published – the expected amounts are in figures/2027.md. [O · S70 – watch list W-06]
+
 Caution for users: exemptions also remove cover. The wiki advises they are rarely a good idea unless the person is insured another way. [I · S1]
 
 One way to stay insured for health: a spouse or partner (marriage or PACS) and children can be co-insured free of charge through the CNS on the main insured person's affiliation, but only if they have no cover of their own; for a spouse or partner it is not automatic and must be requested; children qualify up to 29 if their resources are below the minimum guaranteed income. [C · S25] So an exempted self-employed person with an insured spouse or partner may ask for co-insurance; check with the CNS first. [I · S25]

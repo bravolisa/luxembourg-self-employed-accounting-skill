@@ -6,7 +6,7 @@ Follow lu-tax-core for triage, labels and answer shape. **[C]** Confirmed, **[I]
 
 ## Before answering
 
-1. Which year and which months? CCSS parameters follow the social minimum wage, which can change during a year (1 May 2025, 1 June 2026): [2025](references/figures/2025.md), [2026](references/figures/2026.md), known changes for [2027](references/figures/2027.md).
+1. Which year and which months? CCSS parameters follow the social minimum wage, which can change during a year (1 May 2025, 1 June 2026): [2025](references/figures/2025.md), [2026](references/figures/2026.md), known changes for [2027](references/figures/2027.md) – a rise of the minimum wage of 3.8% on 1 January 2027 is voted but not yet law (watch list W-06): for a 2027 plan use the expected amounts in that file, not the 2026 thresholds. [O · S70]
 2. Main activity or side activity (already insured as an employee, another activity, or a pensioner)?
 3. First year of activity, or later years?
 4. Countries of residence and actual work for each person; any A1 or agreed exception? For ordinary FR/DE/BE/LU work use [cross-border-work.md](references/cross-border-work.md).

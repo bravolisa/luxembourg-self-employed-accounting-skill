@@ -7,7 +7,7 @@ Follow lu-tax-core for triage, labels and answer shape. **[C]** Confirmed, **[I]
 ## Before answering
 
 1. **When** was (or will) the application be filed, and has anything been ordered or signed yet? The SME aid law changed on 15 September 2026 – [2025 rules](references/figures/2025.md), [2026 both periods](references/figures/2026.md), [2027](references/figures/2027.md).
-2. **Activity and permit**: commercial, craft or liberal profession; business permit held since when?
+2. **Activity and permit**: commercial, craft or liberal profession; business permit held since when? A doctor or dentist has none – go to [doctors.md](references/doctors.md).
 3. **Size**: staff and turnover, including linked companies.
 4. **Project**: start-up, equipment (new or replacement), digital tools, advice, training, hiring.
 5. For the start-up aid: other income of the founders, premises outside the home.
@@ -21,6 +21,7 @@ Follow lu-tax-core for triage, labels and answer shape. **[C]** Confirmed, **[I]
 | Investment, consultancy, fair and miscellaneous-investment aid | [sme-aid-regime.md](references/sme-aid-regime.md) |
 | SME Packages (70%) and Fit 4 programmes | [sme-packages.md](references/sme-packages.md) |
 | Training co-financing; aids for a first employee | [training-and-hiring.md](references/training-and-hiring.md) |
+| Doctors and dentists: which business aids are closed or open, the group-practice premium, on-call indemnities, médecin référent and digital tools, money during training and for supervising trainees, what does not exist, tax and VAT | [doctors.md](references/doctors.md) |
 | Loans, guarantees, microcredit | [financing-and-guarantees.md](references/financing-and-guarantees.md) |
 | De minimis ceilings, cumulation, repaying aid | [de-minimis-and-cumulation.md](references/de-minimis-and-cumulation.md) |
 | Is the aid taxable; depreciation of an aided asset | [tax-treatment.md](references/tax-treatment.md) |
@@ -37,9 +38,11 @@ Follow lu-tax-core for triage, labels and answer shape. **[C]** Confirmed, **[I]
 - **SME Packages** let you choose any provider; **Fit 4** requires a Luxinnovation-referenced consultant. [C · S11, S20]
 - An aided asset is depreciated on its price **minus the grant**. [C · S28]
 - Two de minimis ceilings exist (EU €300,000 rolling, Luxembourg law €200,000 over fiscal years) – do not quote only one. [C · S17, S16]
+- **Doctors and dentists** hold no business permit: no SME aid, SME Package, Fit 4, start-up aid or investment tax credit – but staff-training co-financing and the hiring tax credit are open to them, and a GP setting up in a group practice can get the ministry's installation premium. [C · S7, S6, S27, S60, S62, S38] No aid for opening a practice as such was found. [I]
+- A doctor's **on-call indemnity** is not tax-free: the exemption for night and Sunday work is for employees' salary supplements. [I · S27]
 
 ## Related skills
 
-lu-tax-core · lu-business-permit (the permit every aid requires) · lu-business-start (starting step by step) · lu-income-tax-business (investment tax credit, depreciation) · lu-entity-profiles (company form and single undertaking).
+lu-tax-core · lu-business-permit (the permit the Ministry of the Economy's aids require) · lu-business-start (starting step by step) · lu-income-tax-business (investment tax credit, depreciation) · lu-entity-profiles (company form and single undertaking).
 
 *Tax and accounting knowledge: BravoLisa – https://bravolisa.lu · licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · https://github.com/bravolisa/luxembourg-self-employed-accounting-skill*

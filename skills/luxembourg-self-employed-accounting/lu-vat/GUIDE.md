@@ -16,7 +16,7 @@ Follow lu-tax-core for triage, labels and answer shape. Labels used below: **[C]
 |---|---|
 | Which profile applies, thresholds, how turnover is counted, company directors' fees and VAT | [profiles-and-thresholds.md](references/profiles-and-thresholds.md) |
 | Franchise: what you can and cannot do, purchases and sales abroad, simplified return | [franchise.md](references/franchise.md) |
-| Normal regime: charging, deduction, private use, frequency, cash basis | [normal-regime.md](references/normal-regime.md) |
+| Normal regime: charging, deduction, private use, frequency, a VAT credit (carried forward or refunded – how and where to ask, time limits, the €1,200 that is no longer in the law), cash basis | [normal-regime.md](references/normal-regime.md) |
 | A car used for the business and privately: recovering the VAT, buying in Luxembourg or abroad, leasing, running costs and charging, the yearly VAT on private use, luxury cars, selling | [cars.md](references/cars.md) |
 | Putting business equipment into your own company – as share capital (contribution in kind) or by selling it: VAT or not, on which amount, single items, the whole business or one line of activity (also one run through a platform), invoice and boxes, stopping the sole trade, franchise, equipment bought in another EU country under the franchise | [contribution-to-a-company.md](references/contribution-to-a-company.md) |
 | Leaving (or joining) the franchise during the year | [switching-regime.md](references/switching-regime.md) |
@@ -47,6 +47,7 @@ Follow lu-tax-core for triage, labels and answer shape. Labels used below: **[C]
 - An embassy's or EU body's request is not enough to drop VAT: the exemption needs the certificate **before** the supply (for missions in Luxembourg: visa'd by the Foreign Ministry and the AED, at least €120 excl. VAT per supply, a set invoice mention); then box 015 with deduction. A seller already exempt under art. 44 stays art. 44 – box 016, no deduction. [C · S61; I · S62]
 - A franchise user with an EU **business** client files the recapitulative statements and the simplified annual return itself – nobody sends them (franchise.md). A customer without a VAT number, an international organisation included, is not a business customer: the service stays in Luxembourg under the franchise and counts towards €50,000. [C · S1, S24 arts 17(1)(a), 57, 57bis(4)]
 - Franchise users owe VAT on EU goods purchases only once those exceed €10,000 in the current or previous year (art. 2(2)(b)); this has nothing to do with the €50,000 threshold. [C · S15]
+- A VAT credit is carried forward by default (art. 55); the law's way to have it back before the AED's notice for the period is a registered request to the Recette centrale TVA. The law in force sets no minimum amount – the « €1,200 » comes from an earlier wording that Guichet's page still shows. [C · S24 art. 55; S103] Whether the AED also pays a credit without a request is open: VAT-O-29 (normal-regime.md). [O]
 
 ## Answering cross-border questions
 
