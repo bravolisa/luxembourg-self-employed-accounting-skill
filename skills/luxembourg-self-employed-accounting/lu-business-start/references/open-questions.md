@@ -9,6 +9,13 @@ Answer an open point by saying it is not settled, giving the working answer with
 - Who can settle: Chambre de Commerce.
 - Status: open
 
+## START-O-03 · The AED's online request to change the bank details
+- Question: The AED's page on changes asks for a change « par écrit » to the competent VAT office; its « eTVA » page lists an online request « Demande de modification des coordonnées bancaires ». Is the online request enough on its own? What does it ask for – a bank's statement of the account, a signature, proof of whose account it is – and how long does the change take?
+- Why it matters: A VAT refund is paid to the account the AED has. Someone who registered with a first account and later changes it should know what to send, and from when the new account counts.
+- Working answer: Report the change at once – in writing to the competent VAT office, or by the online request – and keep proof of the date. [I · S17, S18]
+- Who can settle: Research (opening the request on MyGuichet, which needs a LuxTrust sign-in), or the AED.
+- Status: open
+
 ## Settled
 
 | Was | Settled | Where the rule lives now |

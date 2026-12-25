@@ -42,7 +42,7 @@ Commercial sole traders register with the RCS within a month – the RCS law nam
 
 ## 7. Set up the business
 
-- Bank account (needed for the VAT registration; a separate account is advice, not law) – lu-accounting `records-and-habits.md`.
+- Bank account (needed for the VAT registration – an account you already have will do; for a sole trader a separate account is advice, not law) – lu-accounting `records-and-habits.md`. The account given to the AED can be changed later, and the AED must be told – [references/registrations.md](references/registrations.md).
 - Invoices: mandatory mentions, the permit number, the franchise mention if applicable – lu-vat `invoicing.md`; lu-business-permit `procedure-and-fees.md`.
 - Records and bookkeeping duties – lu-accounting `bookkeeping-duties.md`.
 
